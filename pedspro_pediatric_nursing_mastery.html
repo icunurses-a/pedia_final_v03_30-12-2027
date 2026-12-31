@@ -1,0 +1,2600 @@
+<!DOCTYPE html>
+<html lang="en" data-ui="royal" data-theme="pedspro">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PedsPro • Pediatric Nursing Mastery</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; min-height: 100%; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  /* ===== FROZEN STICKY HEADER (SLEEK TWO-ROW) ===== */
+  .frozen-header {
+    position: sticky;
+    top: 0;
+    z-index: 500;
+    width: 100%;
+    background: var(--header-bg);
+    color: var(--header-text);
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.16);
+    padding: 10px 16px 12px;
+  }
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .brand-title {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--header-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .icon-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.16s ease, transform 0.14s ease, border-color 0.16s ease;
+  }
+  .icon-btn:hover {
+    background: rgba(255, 255, 255, 0.24);
+    transform: translateY(-1px);
+  }
+  .icon-btn.active {
+    background: #ffffff;
+    color: var(--primary-dark);
+    border-color: #ffffff;
+  }
+  [data-ui="pastel"] .icon-btn {
+    background: #f1f5f9;
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  [data-ui="pastel"] .icon-btn:hover { background: #e2e8f0; }
+  [data-ui="pastel"] .icon-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+
+  /* ===== THEME / UI POPOVER MENU ===== */
+  .theme-popover {
+    position: absolute;
+    top: 44px;
+    right: 0;
+    width: 240px;
+    background: #ffffff;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 650;
+  }
+  .theme-popover.show { display: flex; }
+  [data-ui="neon"] .theme-popover {
+    background: #111827;
+    color: #f8fafc;
+    border-color: #334155;
+  }
+  .popover-label {
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+  }
+  [data-ui="neon"] .popover-label { color: #94a3b8; }
+  .popover-seg {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .seg-btn {
+    padding: 7px 6px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-surface-2);
+    color: var(--text-main);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.14s ease, color 0.14s ease;
+  }
+  .seg-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+  .header-select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-surface-2);
+    color: var(--text-main);
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* ===== HEADER ROW 2: METRICS + WAVY WATER PROGRESS BAR ===== */
+  .header-metrics {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .metrics-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .stat-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  [data-ui="pastel"] .stat-chip {
+    background: #f1f5f9;
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .header-water-wrap {
+    flex: 1;
+    min-width: 200px;
+  }
+  .water-track {
+    position: relative;
+    width: 100%;
+    height: 26px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  [data-ui="pastel"] .water-track {
+    background: var(--bg-surface-2);
+    border-color: var(--border);
+  }
+  .water-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 1px 3px rgba(15, 23, 42, 0.65);
+    pointer-events: none;
+    z-index: 2;
+  }
+  [data-ui="pastel"] .water-label {
+    color: #0f172a;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85);
+  }
+
+  /* ===== SECONDARY CONTROL STRIP ===== */
+  .secondary-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 8px 12px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  }
+  .tb-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tb-divider {
+    width: 1px;
+    height: 22px;
+    background: var(--border);
+    margin: 0 2px;
+  }
+  .pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-surface-2);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+    white-space: nowrap;
+  }
+  .pill-btn:hover { transform: translateY(-1px); }
+  .pill-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+  .svg-ico {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .svg-ico.md { width: 18px; height: 18px; }
+  .svg-ico.lg { width: 20px; height: 20px; }
+
+  /* ===== SYMMETRICAL BOTTOM ACTION BAR ===== */
+  .nav-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .nav-footer-center {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .btn-nav.secondary {
+    background: var(--bg-surface-2);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+  }
+  .btn-submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: linear-gradient(135deg, var(--primary), var(--accent-2));
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 22px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(3, 105, 161, 0.25);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+  .btn-soft {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-surface-2);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    padding: 9px 13px;
+    border-radius: 12px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+  @media (max-width: 640px) {
+    .tb-divider { display: none; }
+    .brand-title { font-size: 0.98rem; }
+    .icon-btn { width: 34px; height: 34px; }
+    .nav-footer { justify-content: center; }
+  }
+
+  /* ===== COLOR THEMES (WCAG HIGH CONTRAST) ===== */
+  :root, [data-theme="pedspro"] {
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a8a;
+    --primary-light: #e0f2fe;
+    --accent: #ef5a5a;
+    --accent-2: #2cc5d2;
+    --bg-app: #f4f9fc;
+    --bg-surface: #ffffff;
+    --bg-surface-2: #fef3c7;
+    --text-main: #0f172a;
+    --text-muted: #334155;
+    --border: #bae6fd;
+    --header-bg: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #2cc5d2 100%);
+    --header-text: #ffffff;
+    --wave-1: #2cc5d2;
+    --wave-2: #facc15;
+  }
+  [data-theme="ocean"] {
+    --primary: #0369a1;
+    --primary-dark: #0c4a6e;
+    --primary-light: #e0f2fe;
+    --accent: #0284c7;
+    --accent-2: #06b6d4;
+    --bg-app: #f0f9ff;
+    --bg-surface: #ffffff;
+    --bg-surface-2: #e0f2fe;
+    --text-main: #0f172a;
+    --text-muted: #334155;
+    --border: #bae6fd;
+    --header-bg: #0c4a6e;
+    --header-text: #ffffff;
+    --wave-1: #0284c7;
+    --wave-2: #38bdf8;
+  }
+  [data-theme="royal"] {
+    --primary: #4338ca;
+    --primary-dark: #312e81;
+    --primary-light: #e0e7ff;
+    --accent: #4f46e5;
+    --accent-2: #8b5cf6;
+    --bg-app: #eef2ff;
+    --bg-surface: #ffffff;
+    --bg-surface-2: #e0e7ff;
+    --text-main: #0f172a;
+    --text-muted: #334155;
+    --border: #c7d2fe;
+    --header-bg: #312e81;
+    --header-text: #ffffff;
+    --wave-1: #4f46e5;
+    --wave-2: #818cf8;
+  }
+  [data-theme="emerald"] {
+    --primary: #047857;
+    --primary-dark: #064e3b;
+    --primary-light: #d1fae5;
+    --accent: #059669;
+    --accent-2: #10b981;
+    --bg-app: #ecfdf5;
+    --bg-surface: #ffffff;
+    --bg-surface-2: #d1fae5;
+    --text-main: #0f172a;
+    --text-muted: #334155;
+    --border: #a7f3d0;
+    --header-bg: #064e3b;
+    --header-text: #ffffff;
+    --wave-1: #059669;
+    --wave-2: #34d399;
+  }
+  [data-theme="sunset"] {
+    --primary: #c2410c;
+    --primary-dark: #7c2d12;
+    --primary-light: #ffedd5;
+    --accent: #ea580c;
+    --accent-2: #f59e0b;
+    --bg-app: #fff7ed;
+    --bg-surface: #ffffff;
+    --bg-surface-2: #ffedd5;
+    --text-main: #0f172a;
+    --text-muted: #44403c;
+    --border: #fed7aa;
+    --header-bg: #7c2d12;
+    --header-text: #ffffff;
+    --wave-1: #ea580c;
+    --wave-2: #fbbf24;
+  }
+  [data-theme="berry"] {
+    --primary: #be185d;
+    --primary-dark: #831843;
+    --primary-light: #fce7f3;
+    --accent: #db2777;
+    --accent-2: #ec4899;
+    --bg-app: #fdf2f8;
+    --bg-surface: #ffffff;
+    --bg-surface-2: #fce7f3;
+    --text-main: #0f172a;
+    --text-muted: #334155;
+    --border: #fbcfe8;
+    --header-bg: #831843;
+    --header-text: #ffffff;
+    --wave-1: #db2777;
+    --wave-2: #f472b6;
+  }
+  [data-theme="slate"] {
+    --primary: #334155;
+    --primary-dark: #0f172a;
+    --primary-light: #e2e8f0;
+    --accent: #475569;
+    --accent-2: #64748b;
+    --bg-app: #f8fafc;
+    --bg-surface: #ffffff;
+    --bg-surface-2: #e2e8f0;
+    --text-main: #0f172a;
+    --text-muted: #334155;
+    --border: #cbd5e1;
+    --header-bg: #0f172a;
+    --header-text: #ffffff;
+    --wave-1: #475569;
+    --wave-2: #94a3b8;
+  }
+
+  /* ===== 3 UI STYLES ===== */
+  [data-ui="pastel"] {
+    --bg-app: #fdf4ff;
+    --header-bg: #ffffff;
+    --header-text: #0f172a;
+    --border: #e2e8f0;
+  }
+  [data-ui="pastel"] .frozen-header {
+    border-bottom: 2px solid var(--border);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  [data-ui="pastel"] .pill-btn {
+    background: #f1f5f9;
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  [data-ui="pastel"] .pill-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+  [data-ui="pastel"] .header-select {
+    background: #f1f5f9;
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+
+  [data-ui="neon"] {
+    --bg-app: #090d16;
+    --bg-surface: #111827;
+    --bg-surface-2: #1e293b;
+    --text-main: #f8fafc;
+    --text-muted: #cbd5e1;
+    --border: #334155;
+    --header-bg: #0f172a;
+    --header-text: #f8fafc;
+    --primary-light: #1e293b;
+  }
+  [data-ui="neon"] .q-card,
+  [data-ui="neon"] .hero-card {
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25), 0 12px 32px rgba(0, 0, 0, 0.5);
+  }
+  [data-ui="neon"] .opt-btn {
+    background: #0f172a;
+    color: #f8fafc;
+    border-color: #334155;
+  }
+  [data-ui="neon"] .opt-btn:hover:not(:disabled) {
+    background: #1e293b;
+    border-color: #38bdf8;
+  }
+  [data-ui="neon"] .opt-btn.selected {
+    background: #1e3a8a;
+    border-color: #60a5fa;
+    color: #ffffff;
+  }
+  [data-ui="neon"] .opt-btn.correct {
+    background: #064e3b;
+    border-color: #10b981;
+    color: #ecfdf5;
+  }
+  [data-ui="neon"] .opt-btn.wrong {
+    background: #7f1d1d;
+    border-color: #ef4444;
+    color: #fef2f2;
+  }
+  [data-ui="neon"] .rationale-box {
+    background: #1e293b;
+    border-left-color: #38bdf8;
+    color: #f1f5f9;
+  }
+  [data-ui="neon"] .modal-box {
+    background: #111827;
+    color: #f8fafc;
+    border: 1px solid #334155;
+  }
+  [data-ui="neon"] .nav-drawer {
+    background: #111827;
+    color: #f8fafc;
+  }
+
+  body {
+    background: var(--bg-app);
+    color: var(--text-main);
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  /* ===== FX CANVAS ===== */
+  #fx-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9000;
+  }
+
+  /* ===== INTRO OVERLAY (3s) ===== */
+  #intro-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: linear-gradient(135deg, #0c4a6e 0%, #312e81 55%, #0f172a 100%);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+  }
+  #intro-overlay.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .intro-child {
+    width: 110px;
+    height: 110px;
+    margin-bottom: 18px;
+    animation: childBounce 1.1s ease-in-out infinite;
+  }
+  .intro-title {
+    font-size: clamp(1.6rem, 4vw, 2.75rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+    color: #ffffff;
+  }
+  .intro-sub {
+    font-size: 1.05rem;
+    color: #e0f2fe;
+    margin-bottom: 24px;
+    max-width: 520px;
+  }
+  .intro-bar {
+    width: min(340px, 85vw);
+    height: 10px;
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 22px;
+  }
+  .intro-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #38bdf8, #fbbf24, #34d399);
+    border-radius: 999px;
+    transition: width 2.85s linear;
+  }
+  .intro-skip {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 10px 24px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .intro-skip:hover { background: rgba(255, 255, 255, 0.28); transform: scale(1.04); }
+
+  /* ===== ANIMATED MOVING CHILD ICON ===== */
+  .moving-child {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    animation: childWalk 1.4s ease-in-out infinite;
+    transform-origin: bottom center;
+  }
+  .moving-child .child-arm {
+    transform-origin: 22px 26px;
+    animation: childWave 0.9s ease-in-out infinite alternate;
+  }
+  @keyframes childWalk {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-4px) rotate(3deg); }
+  }
+  @keyframes childWave {
+    0% { transform: rotate(-18deg); }
+    100% { transform: rotate(22deg); }
+  }
+  @keyframes childBounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-10px) scale(1.04); }
+  }
+
+  /* ===== REPEATING © AMER ❤️ ALSHARIF BANNER ===== */
+  #amer-ad-banner {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translate(-50%, 140%);
+    z-index: 8500;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: #ffffff;
+    border: 2px solid #f43f5e;
+    border-radius: 999px;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 0.98rem;
+    letter-spacing: 0.04em;
+    box-shadow: 0 12px 32px rgba(244, 63, 94, 0.35);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    white-space: nowrap;
+  }
+  #amer-ad-banner.show {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+  .flying-heart {
+    display: inline-block;
+    font-size: 1.25rem;
+    animation: heartDance 0.8s ease-in-out infinite alternate;
+  }
+  @keyframes heartDance {
+    0% { transform: scale(1) translateY(0) rotate(-10deg); }
+    50% { transform: scale(1.3) translateY(-4px) rotate(8deg); }
+    100% { transform: scale(1.1) translateY(-1px) rotate(-6deg); }
+  }
+
+  /* ===== FROZEN STICKY HEADER ===== */
+  .frozen-header {
+    position: sticky;
+    top: 0;
+    z-index: 500;
+    width: 100%;
+    background: var(--header-bg);
+    color: var(--header-text);
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.16);
+    padding: 10px 16px;
+  }
+  .header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .brand-title {
+    font-size: clamp(1.05rem, 2.2vw, 1.4rem);
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--header-text);
+  }
+  .stats-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .stat-chip {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  [data-ui="pastel"] .stat-chip {
+    background: #f1f5f9;
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .pill-btn, .header-select {
+    appearance: none;
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+    white-space: nowrap;
+  }
+  .pill-btn:hover, .header-select:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+  .pill-btn.active {
+    background: #ffffff;
+    color: var(--primary-dark);
+    border-color: #ffffff;
+  }
+  .header-select option {
+    background: #ffffff;
+    color: #0f172a;
+  }
+
+  /* ===== MAIN CONTAINER ===== */
+  .app-main {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 18px 16px 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* ===== HERO + WAVY WATER PROGRESS BAR ===== */
+  .hero-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 16px 20px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .hero-rank {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+  .hero-streak {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .water-track {
+    position: relative;
+    width: 100%;
+    height: 36px;
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .water-fill {
+    position: relative;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--wave-1), var(--wave-2));
+    border-radius: 999px;
+    transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow: hidden;
+    min-width: 48px;
+  }
+  .water-wave {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -6px;
+    height: 16px;
+    background-repeat: repeat-x;
+    background-size: 120px 16px;
+    pointer-events: none;
+  }
+  .water-wave.front {
+    animation: waveMove 2.8s linear infinite;
+  }
+  .water-wave.back {
+    top: -4px;
+    opacity: 0.7;
+    animation: waveMoveReverse 4.2s linear infinite;
+  }
+  .water-shimmer {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.28) 50%, transparent 100%);
+    animation: shimmerSlide 2.6s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .water-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--text-main);
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+    pointer-events: none;
+    z-index: 2;
+  }
+  [data-ui="neon"] .water-label {
+    color: #ffffff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+  }
+  @keyframes waveMove {
+    from { background-position-x: 0; }
+    to { background-position-x: 120px; }
+  }
+  @keyframes waveMoveReverse {
+    from { background-position-x: 120px; }
+    to { background-position-x: 0; }
+  }
+  @keyframes shimmerSlide {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  /* ===== SECTION FILTER ROW ===== */
+  .section-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .section-select {
+    flex: 1;
+    min-width: 220px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+    color: var(--text-main);
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* ===== QUESTION CARD ===== */
+  .q-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .q-badge-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .q-badge {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+  [data-ui="neon"] .q-badge {
+    background: #1e293b;
+    color: #38bdf8;
+    border: 1px solid #334155;
+  }
+  .q-actions-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-soft {
+    background: var(--bg-surface-2);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+  .btn-soft:hover { transform: translateY(-1px); }
+  .btn-soft.flagged {
+    background: #fef3c7;
+    color: #92400e;
+    border-color: #f59e0b;
+  }
+
+  .q-text {
+    font-size: clamp(1.08rem, 2vw, 1.28rem);
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.55;
+  }
+
+  /* ===== INLINE SVG CAST ILLUSTRATION ===== */
+  .q-svg-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+  }
+  .q-svg-wrap svg {
+    max-width: 190px;
+    height: auto;
+  }
+
+  /* ===== OPTIONS LIST ===== */
+  .opts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .opt-row {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .opt-btn {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    text-align: left;
+    background: var(--bg-surface);
+    color: var(--text-main);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.45;
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+    word-break: break-word;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--primary-light);
+    transform: translateX(3px);
+  }
+  .opt-letter {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--bg-surface-2);
+    color: var(--primary-dark);
+    font-weight: 800;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  [data-ui="neon"] .opt-letter {
+    background: #1e293b;
+    color: #38bdf8;
+  }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+  .opt-btn.selected .opt-letter {
+    background: var(--primary);
+    color: #ffffff;
+  }
+  .opt-btn.correct {
+    border-color: #16a34a;
+    background: #dcfce7;
+    color: #14532d;
+  }
+  .opt-btn.correct .opt-letter {
+    background: #16a34a;
+    color: #ffffff;
+  }
+  .opt-btn.wrong {
+    border-color: #dc2626;
+    background: #fee2e2;
+    color: #7f1d1d;
+  }
+  .opt-btn.wrong .opt-letter {
+    background: #dc2626;
+    color: #ffffff;
+  }
+  .opt-btn.eliminated {
+    opacity: 0.45;
+    text-decoration: line-through;
+  }
+  .elim-btn {
+    width: 40px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-surface-2);
+    color: var(--text-muted);
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .elim-btn:hover {
+    background: #fee2e2;
+    color: #b91c1c;
+    border-color: #fca5a5;
+  }
+  .elim-btn.is-elim {
+    background: #fee2e2;
+    color: #b91c1c;
+    border-color: #ef4444;
+  }
+
+  /* ===== SUBMIT BAR ===== */
+  .submit-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .btn-submit {
+    background: linear-gradient(135deg, var(--primary), var(--accent-2));
+    color: #ffffff;
+    border: none;
+    border-radius: 14px;
+    padding: 12px 26px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(3, 105, 161, 0.25);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+  .btn-submit:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+  .btn-submit:hover:not(:disabled) { transform: translateY(-2px); }
+
+  /* ===== RATIONALE BOX ===== */
+  .rationale-box {
+    background: var(--bg-surface-2);
+    border-left: 5px solid var(--primary);
+    border-radius: 12px;
+    padding: 16px 18px;
+    color: var(--text-main);
+    font-size: 0.98rem;
+    line-height: 1.6;
+  }
+  .rationale-title {
+    font-weight: 800;
+    margin-bottom: 6px;
+    font-size: 0.96rem;
+    color: var(--primary-dark);
+  }
+  [data-ui="neon"] .rationale-title { color: #38bdf8; }
+
+  /* ===== NOTES BOX ===== */
+  .notes-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .notes-input {
+    width: 100%;
+    min-height: 64px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+    color: var(--text-main);
+    font-size: 0.92rem;
+    resize: vertical;
+  }
+
+  /* ===== NAVIGATION FOOTER ===== */
+  .nav-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  .btn-nav {
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    border-radius: 14px;
+    padding: 12px 24px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .btn-nav.secondary {
+    background: var(--bg-surface-2);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+  }
+  .btn-nav:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .btn-nav.pulse-motivate {
+    animation: motivatePulse 0.45s ease;
+  }
+  @keyframes motivatePulse {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.08); box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35); }
+    100% { transform: scale(1); }
+  }
+
+  /* ===== OVERLAYS & MODALS ===== */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 8000;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .overlay.show { display: flex; }
+  .modal-box {
+    width: min(520px, 94vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .modal-title { font-size: 1.5rem; font-weight: 800; }
+  .modal-sub { font-size: 0.98rem; color: var(--text-muted); }
+
+  /* ===== BREATHING CIRCLE ===== */
+  .breath-circle {
+    width: 130px;
+    height: 130px;
+    margin: 8px auto;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--wave-2), var(--wave-1));
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: breatheAnim 6s ease-in-out infinite;
+    box-shadow: 0 0 32px rgba(2, 132, 199, 0.45);
+  }
+  @keyframes breatheAnim {
+    0%, 100% { transform: scale(0.82); }
+    50% { transform: scale(1.12); }
+  }
+  .rest-timer {
+    font-size: 2.2rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ===== 4-SECOND RANK GLANCE OVERLAY ===== */
+  #rank-glance {
+    position: fixed;
+    inset: 0;
+    z-index: 8800;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    cursor: pointer;
+  }
+  #rank-glance.show { display: flex; }
+  .rank-card {
+    background: linear-gradient(135deg, #ffffff, #f0f9ff);
+    color: #0f172a;
+    border: 3px solid var(--accent);
+    border-radius: 28px;
+    padding: 30px 36px;
+    text-align: center;
+    max-width: 390px;
+    width: 100%;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+    animation: popIn 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .rank-emoji { font-size: 4rem; line-height: 1.1; margin-bottom: 10px; }
+  .rank-heading { font-size: 1.45rem; font-weight: 800; margin-bottom: 6px; }
+  .rank-msg { font-size: 1rem; color: #334155; margin-bottom: 10px; }
+  .rank-hint { font-size: 0.82rem; color: #64748b; font-weight: 600; }
+  @keyframes popIn {
+    0% { transform: scale(0.65) translateY(20px); opacity: 0; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+  }
+
+  /* ===== NAVIGATOR DRAWER ===== */
+  #nav-drawer-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 7500;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    justify-content: flex-end;
+  }
+  #nav-drawer-overlay.show { display: flex; }
+  .nav-drawer {
+    width: min(400px, 92vw);
+    height: 100%;
+    background: #ffffff;
+    color: #0f172a;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: -8px 0 32px rgba(0, 0, 0, 0.25);
+  }
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+    gap: 8px;
+  }
+  .nav-dot {
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-surface-2);
+    color: var(--text-main);
+    font-weight: 800;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .nav-dot.current { outline: 3px solid var(--primary); }
+  .nav-dot.correct { background: #16a34a; color: #ffffff; border-color: #16a34a; }
+  .nav-dot.wrong { background: #dc2626; color: #ffffff; border-color: #dc2626; }
+  .nav-dot.flagged { border-color: #f59e0b; border-width: 2px; }
+
+  /* ===== RESULTS SUMMARY TABLE ===== */
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.88rem;
+  }
+  .summary-table th, .summary-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ===== RESPONSIVE TWEAKS ===== */
+  @media (max-width: 640px) {
+    .q-card { padding: 16px; }
+    .opt-btn { padding: 12px; font-size: 0.94rem; }
+    .frozen-header { padding: 8px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== CANVAS CELEBRATION FX ===== -->
+<canvas id="fx-canvas"></canvas>
+
+<!-- ===== 3-SECOND INTRO OVERLAY ===== -->
+<div id="intro-overlay">
+  <svg class="intro-child" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="pedsproBg" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#1d4ed8"/>
+        <stop offset="52%" stop-color="#2cc5d2"/>
+        <stop offset="100%" stop-color="#facc15"/>
+      </linearGradient>
+    </defs>
+    <rect x="4" y="4" width="92" height="92" rx="24" fill="url(#pedsproBg)"/>
+    <circle cx="42" cy="34" r="14" fill="#fde68a" stroke="#f59e0b" stroke-width="2.5"/>
+    <circle cx="37.5" cy="31.5" r="2" fill="#0f172a"/>
+    <circle cx="46.5" cy="31.5" r="2" fill="#0f172a"/>
+    <path d="M37 38 Q42 43 47 38" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M30 27 Q42 16 54 27" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
+    <rect x="31" y="48" width="22" height="22" rx="8" fill="#2cc5d2" stroke="#0e7490" stroke-width="2"/>
+    <path d="M31 53 L19 42" stroke="#fde68a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M53 53 L64 42" stroke="#fde68a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M64 25 C64 44 82 44 82 25" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M73 43 C73 56 68 62 68 68" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M68 60 C62 55 56 61 62 68 L68 74 L74 68 C80 61 74 55 68 60 Z" fill="#ef5a5a" stroke="#ffffff" stroke-width="2"/>
+  </svg>
+  <h1 class="intro-title">PedsPro</h1>
+  <p class="intro-sub">Pediatric Nursing Mastery • Smart Rationales • Offline Ready</p>
+  <div class="intro-bar"><div class="intro-bar-fill" id="intro-bar-fill"></div></div>
+  <button class="intro-skip" type="button" id="intro-skip-btn">Start Now →</button>
+</div>
+
+<!-- ===== REPEATING © AMER ❤️ ALSHARIF BANNER ===== -->
+<div id="amer-ad-banner" aria-live="polite">
+  <span>© AMER</span>
+  <span class="flying-heart" aria-hidden="true">❤️</span>
+  <span>ALSHARIF</span>
+</div>
+
+<!-- ===== FROZEN STICKY HEADER ===== -->
+<header class="frozen-header">
+  <div class="header-inner">
+    <!-- Row 1: Brand + Uniform 36x36px Icon Buttons -->
+    <div class="header-top">
+      <div class="brand-wrap">
+        <svg class="moving-child" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="pedsproMini" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#1d4ed8"/>
+              <stop offset="55%" stop-color="#2cc5d2"/>
+              <stop offset="100%" stop-color="#facc15"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#pedsproMini)" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+          <circle cx="27" cy="21" r="9.5" fill="#fde68a" stroke="#f59e0b" stroke-width="1.8"/>
+          <circle cx="24" cy="19.5" r="1.4" fill="#0f172a"/>
+          <circle cx="30" cy="19.5" r="1.4" fill="#0f172a"/>
+          <path d="M24 24 Q27 27 30 24" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M19 16 Q27 9 35 16" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="19" y="31" width="16" height="15" rx="5" fill="#2cc5d2" stroke="#0e7490" stroke-width="1.5"/>
+          <g class="child-arm">
+            <path d="M19 35 L11 26" stroke="#fde68a" stroke-width="3.8" stroke-linecap="round"/>
+          </g>
+          <path d="M35 35 L42 29" stroke="#fde68a" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M23 46 L20 55" stroke="#1e293b" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M31 46 L34 55" stroke="#1e293b" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M46 40 C42 36.5 38 41 42 46 L46 50 L50 46 C54 41 50 36.5 46 40 Z" fill="#ef5a5a" stroke="#ffffff" stroke-width="1.4"/>
+        </svg>
+        <div class="brand-title">PedsPro • Pediatric Nursing Mastery</div>
+      </div>
+
+      <div class="icon-toolbar">
+        <button class="icon-btn" type="button" id="btn-pause" title="Pause Session (P / Space)" aria-label="Pause Session">
+          <svg class="svg-ico md" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        </button>
+        <button class="icon-btn" type="button" id="btn-rest-reminder" title="Rest Session & Break Reminders" aria-label="Rest Session">
+          <svg class="svg-ico md" viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+        </button>
+        <button class="icon-btn" type="button" id="btn-theme-menu" title="Theme & UI Style" aria-label="Theme & UI Style">
+          <svg class="svg-ico md" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+        </button>
+        <button class="icon-btn" type="button" id="btn-nav-drawer" title="Question Navigator Grid" aria-label="Question Navigator">
+          <svg class="svg-ico md" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        </button>
+        <button class="icon-btn" type="button" id="btn-summary" title="Section Summary" aria-label="Section Summary">
+          <svg class="svg-ico md" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </button>
+        <button class="icon-btn" type="button" id="btn-fullscreen" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">
+          <svg class="svg-ico md" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+
+        <!-- Theme / UI Style Popover -->
+        <div class="theme-popover" id="theme-popover">
+          <div class="popover-label">UI Style</div>
+          <div class="popover-seg">
+            <button class="seg-btn active" type="button" id="ui-royal">Royal</button>
+            <button class="seg-btn" type="button" id="ui-pastel">Pastel</button>
+            <button class="seg-btn" type="button" id="ui-neon">Neon</button>
+          </div>
+          <div class="popover-label">Color Theme</div>
+          <select class="header-select" id="theme-select" aria-label="Color Theme">
+            <option value="pedspro">PedsPro (Brand)</option>
+            <option value="ocean">Ocean Blue</option>
+            <option value="royal">Royal Indigo</option>
+            <option value="emerald">Emerald Mint</option>
+            <option value="sunset">Warm Sunset</option>
+            <option value="berry">Berry Rose</option>
+            <option value="slate">Clean Slate</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: Balanced Metrics + Wavy Water Progress Bar -->
+    <div class="header-metrics">
+      <div class="metrics-group">
+        <span class="stat-chip" id="stat-progress" title="Current Question">1/127</span>
+        <span class="stat-chip" id="stat-correct" title="Correct Answers">✓ 0</span>
+        <span class="stat-chip" id="stat-wrong" title="Incorrect Answers">✗ 0</span>
+        <span class="stat-chip" id="stat-timer" title="Study Stopwatch">
+          <svg class="svg-ico" viewBox="0 0 24 24" style="width:14px;height:14px;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span id="stat-timer-text">00:00</span>
+        </span>
+      </div>
+      <div class="header-water-wrap">
+        <div class="water-track" role="progressbar" aria-valuemin="0" aria-valuemax="127" aria-valuenow="0" id="water-track">
+          <div class="water-fill" id="hero-progress-fill">
+            <div class="water-wave front" id="wave-front"></div>
+            <div class="water-wave back" id="wave-back"></div>
+            <div class="water-shimmer"></div>
+          </div>
+          <div class="water-label" id="water-pct-label">0 / 127 (0%)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="app-main">
+  <!-- ORGANIZED SECONDARY TOOLBAR -->
+  <section class="secondary-toolbar" aria-label="Quiz Controls">
+    <div class="tb-group">
+      <button class="pill-btn" type="button" id="mode-instant">
+        <svg class="svg-ico" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Instant
+      </button>
+      <button class="pill-btn active" type="button" id="mode-submit">
+        <svg class="svg-ico" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        Submit
+      </button>
+    </div>
+    <div class="tb-divider"></div>
+    <div class="tb-group">
+      <button class="pill-btn active" type="button" id="btn-shuf-q">
+        <svg class="svg-ico" viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+        Shuffle Q
+      </button>
+      <button class="pill-btn active" type="button" id="btn-shuf-a">
+        <svg class="svg-ico" viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+        Shuffle A
+      </button>
+    </div>
+    <div class="tb-divider"></div>
+    <div class="tb-group">
+      <button class="pill-btn active" type="button" id="btn-fx">
+        <svg class="svg-ico" viewBox="0 0 24 24"><path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"/></svg>
+        <span id="btn-fx-label">FX: ON</span>
+      </button>
+      <button class="pill-btn" type="button" id="btn-reset-elim" style="display:none;">
+        <svg class="svg-ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        Reset Elim
+      </button>
+    </div>
+  </section>
+
+  <!-- RANK + SECTION FILTER ROW -->
+  <div class="section-bar">
+    <select class="section-select" id="section-filter" aria-label="Filter by Section">
+      <option value="ALL">All Sections (127 Questions)</option>
+    </select>
+    <div class="hero-rank" id="hero-rank" style="font-size:0.9rem;">Rising Nurse • Level 1</div>
+    <div class="hero-streak" id="hero-streak" style="font-size:0.86rem;">Streak: 0 • 0%</div>
+    <button class="btn-soft" type="button" id="btn-restart-quiz">
+      <svg class="svg-ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+      Restart
+    </button>
+  </div>
+
+  <!-- QUESTION CARD -->
+  <section class="q-card" id="question-card">
+    <div class="q-meta">
+      <div class="q-badge-group">
+        <span class="q-badge" id="q-section-badge">Section</span>
+        <span class="q-badge" id="q-num-badge">Q1</span>
+      </div>
+    </div>
+
+    <div class="q-text" id="q-text">Loading question...</div>
+    <div class="q-svg-wrap" id="q-svg-wrap" style="display:none;"></div>
+
+    <div class="opts-list" id="opts-list"></div>
+
+    <div class="rationale-box" id="rationale-box" style="display:none;">
+      <div class="rationale-title" id="rationale-title">Rationale</div>
+      <div id="rationale-text"></div>
+    </div>
+
+    <div class="notes-wrap" id="notes-wrap" style="display:none;">
+      <label for="q-notes" style="font-size:0.84rem; font-weight:700; color:var(--text-muted);">Personal Note for this Question:</label>
+      <textarea class="notes-input" id="q-notes" placeholder="Write a memory aid or clinical pearl..."></textarea>
+    </div>
+
+    <!-- SYMMETRICAL BOTTOM ACTION BAR -->
+    <div class="nav-footer">
+      <button class="btn-nav secondary" type="button" id="btn-prev">
+        <svg class="svg-ico" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Back
+      </button>
+
+      <div class="nav-footer-center">
+        <button class="btn-soft" type="button" id="btn-flag">
+          <svg class="svg-ico" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+          <span id="btn-flag-label">Flag</span>
+        </button>
+        <button class="btn-soft" type="button" id="btn-toggle-note">
+          <svg class="svg-ico" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Note
+        </button>
+        <button class="btn-submit" type="button" id="btn-submit-answer" disabled>
+          <svg class="svg-ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          Submit
+        </button>
+      </div>
+
+      <button class="btn-nav" type="button" id="btn-next">
+        Next
+        <svg class="svg-ico" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </div>
+  </section>
+</main>
+
+<!-- ===== PAUSE OVERLAY ===== -->
+<div class="overlay" id="pause-overlay">
+  <div class="modal-box">
+    <div style="font-size:3rem;">⏸️</div>
+    <div class="modal-title">Session Paused</div>
+    <div class="modal-sub">Your timer is frozen. Take a breath and resume whenever you are ready.</div>
+    <button class="btn-submit" type="button" id="btn-resume-pause">▶ Resume Session</button>
+  </div>
+</div>
+
+<!-- ===== REST CONFIG MODAL ===== -->
+<div class="overlay" id="rest-config-modal">
+  <div class="modal-box">
+    <div style="font-size:2.8rem;">☕</div>
+    <div class="modal-title">Rest Session & Break Reminder</div>
+    <div class="modal-sub">Choose your break length and automatic reminder schedule.</div>
+    <div style="text-align:left; display:flex; flex-direction:column; gap:10px;">
+      <label style="font-weight:700; font-size:0.9rem;">Break Duration (minutes):
+        <select id="rest-duration-select" class="section-select" style="width:100%; margin-top:4px;">
+          <option value="1">1 Minute</option>
+          <option value="2">2 Minutes</option>
+          <option value="5" selected>5 Minutes</option>
+          <option value="10">10 Minutes</option>
+        </select>
+      </label>
+      <label style="font-weight:700; font-size:0.9rem;">Auto-Reminder Mode:
+        <select id="rest-mode-select" class="section-select" style="width:100%; margin-top:4px;">
+          <option value="off">Off (Manual Only)</option>
+          <option value="time15">Every 15 Minutes</option>
+          <option value="time25">Every 25 Minutes (Pomodoro)</option>
+          <option value="q15">Every 15 Questions</option>
+          <option value="q25">Every 25 Questions</option>
+        </select>
+      </label>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:6px;">
+      <button class="btn-submit" type="button" id="btn-start-rest-now">Start Break Now</button>
+      <button class="btn-nav secondary" type="button" id="btn-save-rest">Save Settings</button>
+      <button class="btn-nav secondary" type="button" id="btn-close-rest-cfg">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ACTIVE REST OVERLAY ===== -->
+<div class="overlay" id="rest-active-overlay">
+  <div class="modal-box">
+    <div class="modal-title">Rest & Recharge 🌿</div>
+    <div class="breath-circle" id="breath-label">Breathe</div>
+    <div class="rest-timer" id="rest-countdown">05:00</div>
+    <div class="modal-sub">Inhale slowly, hold, exhale gently. Your study progress is safely paused.</div>
+    <button class="btn-submit" type="button" id="btn-end-rest">Return to Study</button>
+  </div>
+</div>
+
+<!-- ===== 4-SECOND RANK GLANCE OVERLAY ===== -->
+<div id="rank-glance" title="Click to continue">
+  <div class="rank-card">
+    <div class="rank-emoji" id="rg-emoji">🌟</div>
+    <div class="rank-heading" id="rg-title">Awesome!</div>
+    <div class="rank-msg" id="rg-msg">Keep going!</div>
+    <div class="rank-hint">Continuing automatically in 4s (click anywhere to continue)</div>
+  </div>
+</div>
+
+<!-- ===== QUESTION NAVIGATOR DRAWER ===== -->
+<div id="nav-drawer-overlay">
+  <div class="nav-drawer">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h2 style="font-size:1.2rem; font-weight:800;">Question Navigator</h2>
+      <button class="btn-soft" type="button" id="btn-close-drawer">✕ Close</button>
+    </div>
+    <div style="font-size:0.84rem; color:var(--text-muted); font-weight:600;">
+      Green = Correct • Red = Wrong • Gold border = Flagged
+    </div>
+    <div class="nav-grid" id="nav-grid"></div>
+  </div>
+</div>
+
+<!-- ===== SECTION-BY-SECTION SUMMARY MODAL ===== -->
+<div class="overlay" id="summary-overlay">
+  <div class="modal-box" style="width:min(680px, 95vw); text-align:left;">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div class="modal-title">Section-by-Section Summary</div>
+      <button class="btn-soft" type="button" id="btn-close-summary">✕ Close</button>
+    </div>
+    <div id="summary-overall" style="font-weight:800; font-size:1.05rem;"></div>
+    <div style="overflow-x:auto;">
+      <table class="summary-table" id="summary-table">
+        <thead>
+          <tr><th>Section</th><th>Answered</th><th>Correct</th><th>Accuracy</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* ===== INLINE SVG CAST ILLUSTRATIONS (Q75-83) ===== */
+const CAST_SVGS = {
+  "LLC": `<svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg"><rect x="38" y="18" width="44" height="32" rx="8" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/><rect x="40" y="50" width="20" height="82" rx="7" fill="#e0f2fe" stroke="#0369a1" stroke-width="3"/><rect x="64" y="50" width="16" height="72" rx="6" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/><rect x="38" y="128" width="24" height="10" rx="5" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/><text x="60" y="147" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">Upper thigh to toes</text></svg>`,
+  "SLC": `<svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg"><rect x="38" y="18" width="44" height="32" rx="8" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/><rect x="40" y="50" width="16" height="36" rx="5" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/><rect x="38" y="84" width="20" height="46" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="3"/><rect x="64" y="50" width="16" height="72" rx="6" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/><text x="60" y="147" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">Below knee to toes</text></svg>`,
+  "SAC": `<svg viewBox="0 0 140 120" xmlns="http://www.w3.org/2000/svg"><rect x="44" y="18" width="52" height="76" rx="14" fill="#fca5a5" stroke="#b91c1c" stroke-width="2"/><path d="M44 40 L20 62 L62 70" stroke="#ef4444" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="72" cy="72" r="9" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/><text x="70" y="112" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">Below elbow to hand</text></svg>`,
+  "LAC": `<svg viewBox="0 0 140 120" xmlns="http://www.w3.org/2000/svg"><rect x="46" y="18" width="52" height="76" rx="14" fill="#86efac" stroke="#15803d" stroke-width="2"/><path d="M44 28 L24 68 L74 68" stroke="#fde047" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="84" cy="68" r="9" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/><text x="70" y="112" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">Upper arm past elbow</text></svg>`,
+  "FULL_SPICA": `<svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="20" width="60" height="46" rx="10" fill="#fef08a" stroke="#ca8a04" stroke-width="3"/><rect x="32" y="64" width="22" height="66" rx="8" fill="#fef08a" stroke="#ca8a04" stroke-width="3"/><rect x="66" y="64" width="22" height="66" rx="8" fill="#fef08a" stroke="#ca8a04" stroke-width="3"/><line x1="54" y1="106" x2="66" y2="106" stroke="#334155" stroke-width="4"/><circle cx="60" cy="62" r="9" fill="#ffffff" stroke="#ca8a04" stroke-width="2"/><text x="60" y="147" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">Trunk + both full legs</text></svg>`,
+  "SHOULDER_SPICA": `<svg viewBox="0 0 140 130" xmlns="http://www.w3.org/2000/svg"><rect x="44" y="20" width="52" height="72" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/><path d="M46 36 L12 66" stroke="#e2e8f0" stroke-width="18" stroke-linecap="round"/><path d="M46 36 L12 66" stroke="#475569" stroke-width="2" stroke-linecap="round"/><line x1="30" y1="54" x2="46" y2="66" stroke="#334155" stroke-width="4"/><text x="70" y="118" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">Trunk + raised arm</text></svg>`,
+  "BILAT_LLC": `<svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg"><rect x="34" y="20" width="52" height="32" rx="8" fill="#fca5a5" stroke="#b91c1c" stroke-width="2"/><path d="M44 52 L22 118" stroke="#bae6fd" stroke-width="20" stroke-linecap="round"/><path d="M76 52 L98 118" stroke="#bae6fd" stroke-width="20" stroke-linecap="round"/><line x1="34" y1="92" x2="86" y2="92" stroke="#334155" stroke-width="5"/><text x="60" y="147" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">Both legs + spreader bar</text></svg>`,
+  "ONEHALF_SPICA": `<svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg"><rect x="32" y="20" width="56" height="44" rx="10" fill="#fbcfe8" stroke="#be185d" stroke-width="3"/><rect x="32" y="62" width="24" height="68" rx="8" fill="#fbcfe8" stroke="#be185d" stroke-width="3"/><rect x="64" y="62" width="24" height="32" rx="8" fill="#fbcfe8" stroke="#be185d" stroke-width="3"/><rect x="68" y="94" width="16" height="34" rx="6" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/><text x="60" y="147" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">Trunk + 1 full + 1 half leg</text></svg>`,
+  "SINGLE_SPICA": `<svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg"><rect x="32" y="20" width="56" height="44" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="3"/><rect x="32" y="62" width="24" height="68" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="3"/><rect x="66" y="64" width="18" height="64" rx="6" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/><text x="60" y="147" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">Trunk + single full leg</text></svg>`
+};
+
+/* ===== COMPLETE 127 UNIQUE MCQs (EXACT CONTENT FROM PDF) ===== */
+const MCQS = [
+  // Problems of the Newborn (1-7)
+  { id: 1, s: "Problems of the Newborn", q: "A nurse is teaching a student about head-size problems in newborns. Which statement correctly describes the difference between microcephaly and craniostenosis?", o: ["Microcephaly is early closure of sutures; craniostenosis is a small head", "Microcephaly is a small head; craniostenosis is early closure of sutures", "Microcephaly is an enlarged head; craniostenosis is a small head", "Both mean early closure of sutures"], a: 1, r: "Microcephaly = small head size (autosomal disorder or chromosomal abnormality such as Down syndrome). Craniostenosis = premature closure of one or more cranial sutures at birth." },
+  { id: 2, s: "Problems of the Newborn", q: "A nurse is caring for a newborn with forceps-related erythema and abrasions (soft tissue injury). Which nursing actions are appropriate?", o: ["Assess and record the injury; apply warm compresses; reassure the parents", "Assess the injury; keep the area aseptic; delay the explanation until discharge", "Assess and record the injury; keep the area aseptic; explain and reassure the parents", "Cover the area with a tight dressing; reassure the parents; omit documentation"], a: 2, r: "Nursing care is directed toward assessing the injury and recording an accurate description in writing (location, color, size, shape); maintaining asepsis of the area to prevent additional skin breakdown and infection; and explaining the cause and treatment and reassuring the parents." },
+  { id: 3, s: "Problems of the Newborn", q: "A nurse is caring for a newborn with a scalp injury (caput succedaneum or cephalhematoma). Which nursing care is appropriate?", o: ["Assess and observe for infection and shock; apply a pressure bandage", "Assess and observe for infection and shock; aspirate the swelling", "Assess the swelling; apply warm compresses; keep the area aseptic", "Assess and observe for infection and shock; keep the area aseptic"], a: 3, r: "Nursing care is directed toward assessment and observation of the common scalp injuries; vigilance for associated complications such as infection; careful monitoring for signs of hemodynamic instability and shock; and maintaining asepsis of the area to prevent additional skin breakdown and infection (birth-injury nursing management)." },
+  { id: 4, s: "Problems of the Newborn", q: "A mother is worried about a rash that appeared on her newborn on the second day of life (erythema toxicum neonatorum). What should the nurse tell her?", o: ["It is benign and temporary; no treatment is needed", "It is benign and temporary; apply a topical steroid", "It is benign but lasts about 2 months; no treatment is needed", "It is a viral infection; start acyclovir"], a: 0, r: "Erythema toxicum neonatorum (flea-bite dermatitis / newborn rash) is a benign, self-limiting eruption that usually appears within the first 2 days of life and lasts about 5 to 7 days. No treatment is necessary; parents need to be reassured of its benign and transient nature." },
+  { id: 5, s: "Problems of the Newborn", q: "A newborn who received antibiotics has white patches on the tongue and cheeks that bleed when wiped. What is the likely problem?", o: ["Oral thrush caused by a virus", "Oral thrush (Candida albicans)", "Milk curds that wipe off easily", "Erythema toxicum neonatorum"], a: 1, r: "Oral candidiasis (thrush) is characterized by white adherent patches on the tongue, palate and inner cheeks that bleed when removed. It appears when the oral flora is altered by antibiotic therapy or poor hand washing by the caregiver. Causative agent: Candida albicans (fungus)." },
+  { id: 6, s: "Problems of the Newborn", q: "A nurse is teaching the mother of an infant with oral thrush. Which instruction is appropriate?", o: ["Rinse the mouth with plain water after feeds before the medication; boil nipples and bottles for 5 minutes", "Apply the medication first, then rinse the mouth with plain water; boil nipples and bottles for 20 minutes", "Rinse the mouth with plain water after feeds before the medication; boil nipples and bottles for 20 minutes", "Scrub the patches off before each feed; boil pacifiers once a week"], a: 2, r: "Apply the medication to the affected areas as prescribed; rinse the neonate's mouth with plain water after each feeding before applying the medication; boil reusable nipples and bottles for at least 20 minutes after washing; boil pacifiers at least 20 minutes once daily. For candidiasis in the diaper area, keep the area clean and dry." },
+  { id: 7, s: "Problems of the Newborn", q: "A nurse notes Mongolian blue spots on a newborn's back. What is the appropriate nursing action?", o: ["Refer the infant for laser removal; reassure the parents", "Apply a topical medication; reassure the parents", "Treat as a birth injury; observe for infection", "No therapy is needed; reassure the parents of their benign nature"], a: 3, r: "Mongolian spots are an example of a birthmark; they involve no therapy other than reassurance to the parents of the benign nature of these discolorations. Birthmarks, especially on the face, are upsetting to parents and need an explanation." },
+
+  // High-Risk Neonates (8-12)
+  { id: 8, s: "High-Risk Neonates", q: "A nurse is documenting a newborn whose weight falls below the 10th percentile on the growth chart. Which classification applies?", o: ["SGA", "AGA", "LGA", "Preterm"], a: 0, r: "SGA (small for gestational age). AGA = between the 10th and 90th percentile; LGA = above the 90th percentile." },
+  { id: 9, s: "High-Risk Neonates", q: "A nurse admits a newborn with a birth weight of 1200 g. Which is the most specific classification?", o: ["LBW", "VLBW", "ELBW", "MLBW"], a: 1, r: "VLBW (very low birth weight). LBW < 2500 g; ELBW < 1000 g; moderately low birth weight (MLBW) 1500-2500 g." },
+  { id: 10, s: "High-Risk Neonates", q: "A nurse is caring for a preterm infant with low weight. Which problem is related to the infant's small size?", o: ["Apnea and respiratory distress syndrome", "Hypoglycemia", "Temperature instability (hypothermia)", "Intracranial hemorrhage"], a: 2, r: "Temperature instability - hypothermia (body temperature below 36.3 C axillary)." },
+  { id: 11, s: "High-Risk Neonates", q: "A newborn becomes jaundiced during the first 24 hours of life. Which type of jaundice should the nurse suspect?", o: ["Physiologic jaundice", "Breastfeeding-associated jaundice", "Breast milk jaundice", "Hemolytic disease"], a: 3, r: "Hemolytic disease (blood-antigen incompatibility; bilirubin rises > 5 mg/dl/day). Physiologic jaundice starts after 24 hours; breastfeeding-associated jaundice on the 3rd-4th day; breast-milk jaundice on the 4th day." },
+  { id: 12, s: "High-Risk Neonates", q: "A nurse is reviewing early-onset neonatal sepsis with a student. When does it start, and how is it acquired?", o: ["Before 72 hours, from the mother at birth", "After 72 hours, from the hospital", "Before 72 hours, from the hospital", "After 72 hours, from the mother at birth"], a: 0, r: "Before 72 hours of life (usually detected in the first 24 h); infection is acquired from the mother during birth. Late-onset sepsis starts after 72 hours." },
+
+  // Respiratory Dysfunction (13-17)
+  { id: 13, s: "Respiratory Dysfunction", q: "A mother asks why her toddler with a cold has fluid in the middle ear. What is the best explanation by the nurse?", o: ["The eustachian tube is blocked by enlarged palatine tonsils", "The eustachian tube is blocked by edema", "The eustachian tube is blocked by thick earwax", "The tympanic membrane ruptures first"], a: 1, r: "The eustachian tube is blocked by edema from URIs, allergic rhinitis or hypertrophic adenoids, so purulent fluid collects in the middle ear." },
+  { id: 14, s: "Respiratory Dysfunction", q: "A mother of an infant with recurrent otitis media asks how to reduce ear infections when bottle feeding. What should the nurse advise?", o: ["Hold the infant upright; prop the bottle", "Feed the infant supine; never prop the bottle", "Hold the infant upright; never prop the bottle", "Feed the infant supine; prop the bottle"], a: 2, r: "Hold the infant upright for feeding; never prop the bottle (pooling of milk when the child is supine)." },
+  { id: 15, s: "Respiratory Dysfunction", q: "A nurse is caring for a child with untreated otitis media. Which complication should the nurse anticipate?", o: ["Meniere disease", "Otosclerosis", "Visual loss", "Hearing loss"], a: 3, r: "Hearing loss (functional) and structural complications: tympanic membrane perforation, retraction, tympanosclerosis, cholesteatoma, meningitis." },
+  { id: 16, s: "Respiratory Dysfunction", q: "A child is admitted with acute epiglottitis. Which action should the nurse avoid?", o: ["Put a tongue blade in the mouth", "Keep the child calm", "Have airway equipment ready", "Give humidified oxygen"], a: 0, r: "Do NOT put a tongue blade in the mouth / do not look into the throat - it may make the epiglottis spasm and close the airway. Keep child quiet, humidified oxygen, emergency airway equipment ready, IV antibiotics (ceftriaxone/cefotaxime + vancomycin)." },
+  { id: 17, s: "Respiratory Dysfunction", q: "A 3-year-old is diagnosed with bacterial pneumonia. Which drug should the nurse expect as first-line treatment?", o: ["Erythromycin", "Amoxicillin", "Ceftriaxone IM", "Amoxicillin-clavulanate"], a: 1, r: "Inflammation of the pulmonary parenchyma. Amoxicillin 90 mg/kg/day in 2-3 doses; S. pneumoniae is the most common bacterial pathogen; prevention with pneumococcal conjugate vaccine (PCV13)." },
+
+  // Gastrointestinal Disorders (18-23)
+  { id: 18, s: "Gastrointestinal Disorders", q: "A child's diet provides adequate calories but is deficient in protein. Which condition should the nurse suspect?", o: ["Marasmus", "Marasmic kwashiorkor", "Kwashiorkor", "Rickets"], a: 2, r: "Kwashiorkor: thin wasted extremities with a prominent abdomen (edema / ascites); first child weaned when the next baby is born." },
+  { id: 19, s: "Gastrointestinal Disorders", q: "A child has a general deficiency of both calories and protein. Which condition should the nurse suspect?", o: ["Kwashiorkor", "Failure to thrive", "Celiac disease", "Marasmus"], a: 3, r: "Marasmus: gradual wasting and atrophy of body tissues, especially subcutaneous fat. Marasmic kwashiorkor shows both (edema, severe wasting, stunted growth)." },
+  { id: 20, s: "Gastrointestinal Disorders", q: "A nurse is teaching about acute diarrhea in children. What is the most important cause of gastroenteritis?", o: ["Infection", "Food allergy", "Lactose intolerance", "Antibiotic therapy"], a: 0, r: "Infection - viral (rotavirus, norovirus), bacterial (Salmonella, Shigella, E. coli) or parasitic." },
+  { id: 21, s: "Gastrointestinal Disorders", q: "A mother asks how to prevent gastroenteritis in her children. What should the nurse advise?", o: ["Hand washing only; any water is safe", "Proper hand hygiene and safe food and water", "Safe water only; hand washing is not needed", "Give prophylactic antibiotics"], a: 1, r: "Hand hygiene / proper hand washing, protect the water supply from contamination, careful food preparation, isolation of infected persons; when traveling drink bottled water only." },
+  { id: 22, s: "Gastrointestinal Disorders", q: "A child is admitted with severe diarrhea and dehydration. Which nursing diagnosis is appropriate?", o: ["Impaired skin integrity", "Imbalanced nutrition: less than body requirements", "Fluid volume deficit", "Fluid volume excess"], a: 2, r: "Fluid volume deficit (with possible electrolyte imbalance): sunken fontanelle and eyes, loss of skin turgor, dry mucous membranes, rapid thready pulse, lethargy. Severe dehydration (> 9%) is treated with IV fluids (Ringer lactate 40 ml/kg until pulse and consciousness return)." },
+  { id: 23, s: "Gastrointestinal Disorders", q: "A preterm infant in the NICU has feeding intolerance and the nurse suspects necrotizing enterocolitis (NEC). Which findings should the nurse expect?", o: ["Projectile vomiting and olive-shaped mass", "Currant-jelly stool with sausage-shaped mass", "Delayed meconium passage with ribbon-like stool", "Distended abdomen, residuals, bloody stool"], a: 3, r: "Distended abdomen, gastric residuals and blood in the stool; lethargy, poor feeding, vomiting (bile-stained), apnea, hypothermia. Greatest risk factor: prematurity." },
+
+  // Cardiovascular Dysfunction (24-31)
+  { id: 24, s: "Cardiovascular Dysfunction", q: "A child with heart failure needs a drug to strengthen the heart. Which medication improves contractility?", o: ["Digoxin", "Furosemide", "Captopril", "Spironolactone"], a: 0, r: "Digoxin (digitalis glycoside). ACE inhibitors reduce afterload; diuretics remove fluid and sodium." },
+  { id: 25, s: "Cardiovascular Dysfunction", q: "A nurse is about to give digoxin to an infant with heart failure. Which action should the nurse take first?", o: ["Check the blood pressure for one full minute", "Check the apical pulse for one full minute", "Check the radial pulse for 15 seconds", "Check the serum sodium level"], a: 1, r: "Check the apical pulse for 1 full minute. Hold the dose if pulse < 90-110/min in infants and young children, or < 70/min in older children." },
+  { id: 26, s: "Cardiovascular Dysfunction", q: "A child receiving digoxin develops toxicity. Which findings should the nurse anticipate?", o: ["Tachycardia and vomiting", "Bradycardia and diarrhea", "Bradycardia and vomiting", "Hypotension and rash"], a: 2, r: "Bradycardia and vomiting. If in doubt, seek the practitioner's advice before the next dose; if toxicity is suspected, check the digoxin level." },
+  { id: 27, s: "Cardiovascular Dysfunction", q: "A child is receiving digoxin and a diuretic. Which electrolyte change increases the risk of digoxin toxicity?", o: ["Rise in serum potassium", "Fall in serum sodium", "Rise in serum calcium", "Fall in serum potassium (hypokalemia)"], a: 3, r: "A fall in serum potassium (hypokalemia). Normal range 3.5-5.5 mmol/L. High potassium diminishes digoxin's effect." },
+  { id: 28, s: "Cardiovascular Dysfunction", q: "A child with heart failure is started on a drug to lower the afterload. Which medications should the nurse expect?", o: ["ACE inhibitors (captopril, enalapril, lisinopril)", "Digoxin", "Furosemide", "Spironolactone"], a: 0, r: "ACE inhibitors: captopril (Capoten), enalapril (Vasotec), lisinopril. Side effects: hypotension, renal dysfunction, hyperkalemia, cough. Nurse monitors BP before and after the dose." },
+  { id: 29, s: "Cardiovascular Dysfunction", q: "A child with heart failure takes a potassium-losing diuretic. Which food advice should the nurse give the mother?", o: ["Restrict fruits and vegetables", "Encourage potassium-rich foods such as bananas", "Encourage high-sodium foods", "Encourage a low-potassium diet"], a: 1, r: "Furosemide (Lasix), chlorothiazide (Diuril), spironolactone (Aldactone). With potassium-losing diuretics encourage potassium-rich foods (bananas, oranges, whole grains, legumes, leafy vegetables)." },
+  { id: 30, s: "Cardiovascular Dysfunction", q: "A student nurse asks for the definition of heart failure. Which statement is correct?", o: ["Failure of the lungs to oxygenate the blood", "An abnormal opening between the heart chambers", "The heart cannot pump enough blood for body needs", "Inflammation of the heart after streptococcal infection"], a: 2, r: "The inability of the heart to pump an adequate amount of blood to the systemic circulation at normal filling pressures to meet the body's metabolic demands." },
+  { id: 31, s: "Cardiovascular Dysfunction", q: "A nurse is teaching new parents about congenital heart defects. How are these defects classified by their effect on blood flow?", o: ["Cyanotic, acyanotic and mixed", "Right-sided, left-sided and bilateral", "Congenital, acquired and rheumatic", "Increased, decreased or mixed pulmonary flow, and obstruction"], a: 3, r: "Increased pulmonary blood flow (ASD, VSD, AV canal, PDA); obstruction to blood flow out of the heart (coarctation, aortic and pulmonary stenosis); decreased pulmonary blood flow (tetralogy of Fallot, tricuspid atresia); mixed blood flow (TGA, TAPVC, truncus arteriosus, HLHS)." },
+
+  // Central Nervous System Disorders (32-44)
+  { id: 32, s: "Central Nervous System Disorders", q: "A child with fever and suspected meningitis is admitted. Which test confirms the diagnosis?", o: ["Lumbar puncture", "CT scan of the head", "Blood culture", "Complete blood count"], a: 0, r: "Lumbar puncture (culture and sensitivity of CSF). CT before LP if raised ICP is suspected; a serum glucose sample is drawn to compare with the CSF glucose." },
+  { id: 33, s: "Central Nervous System Disorders", q: "A nurse examines a child with fever and a stiff neck. Which signs help confirm meningitis?", o: ["Chvostek and Trousseau signs", "Kernig and Brudzinski signs", "Babinski and Moro signs", "Murphy and McBurney signs"], a: 1, r: "Kernig and Brudzinski signs positive, nuchal rigidity (resists neck flexion), fever, headache, photophobia, vomiting." },
+  { id: 34, s: "Central Nervous System Disorders", q: "An 8-month-old with fever and irritability is suspected of having meningitis. Which finding should the nurse expect?", o: ["Sunken fontanel", "Premature closure of the fontanel", "Bulging or tense fontanel", "Flat fontanel with bradycardia"], a: 2, r: "Bulging or tense fontanel, high-pitched cry, irritability, fever or hypothermia, poor feeding, vomiting, seizures. Neonates: refuse feeds, poor sucking, poor tone, poor cry." },
+  { id: 35, s: "Central Nervous System Disorders", q: "A nurse is reviewing the causes of meningitis by age. In which age group are group B streptococcus and E. coli the leading causes?", o: ["Infants older than 3 months", "Preschool children", "Adolescents", "Neonates"], a: 3, r: "Neonates (neonatal meningitis). Meningococcal meningitis is the only type readily transmitted by droplets." },
+  { id: 36, s: "Central Nervous System Disorders", q: "A nurse is caring for a child with meningitis. Which position should the nurse maintain?", o: ["No pillow; head of bed slightly raised", "One pillow under the head", "Flat with the head turned to the side", "Head of bed raised 90 degrees"], a: 0, r: "Keep the child without a pillow under the head (head of bed slightly elevated) because of nuchal rigidity; quiet room with minimal stimuli; avoid lifting the head; prevent falls and seizure injury." },
+  { id: 37, s: "Central Nervous System Disorders", q: "A child arrives at the ER with signs of bacterial meningitis. What is the nurse's priority intervention?", o: ["Obtain the lumbar puncture result first", "Start antibiotic therapy", "Give antipyretics and observe", "Start isolation precautions only"], a: 1, r: "Start antimicrobial (antibiotic) therapy and isolation precautions; also maintain hydration and ventilation, reduce ICP, control seizures and temperature." },
+  { id: 38, s: "Central Nervous System Disorders", q: "A child suddenly has a seizure in the playroom. What is the best nursing action?", o: ["Hold the child firmly to stop the movements", "Place a padded tongue blade between the teeth", "Ease the child to the floor on the side", "Give oral fluids once movements stop"], a: 2, r: "Stay calm and stay with the child, prevent injury, ease the child to the floor on the side (keeps airway patent), observe and document the episode, take vital signs afterwards." },
+  { id: 39, s: "Central Nervous System Disorders", q: "A school-age child with epilepsy has a seizure. Which position is most important for the nurse to maintain?", o: ["Supine with the head flexed", "Prone", "Semi-Fowler's", "Side-lying"], a: 3, r: "Side-lying position to facilitate drainage and maintain a patent airway." },
+  { id: 40, s: "Central Nervous System Disorders", q: "A 4-month-old has a rapidly enlarging head, and the nurse suspects hydrocephalus. Which finding supports this?", o: ["Large head, tense fontanel, setting-sun sign", "Small head with early fontanel closure", "Sunken fontanel with poor skin turgor", "Bulging fontanel with fever and stiff neck"], a: 0, r: "Enlarged head with tense anterior fontanel, dilated scalp veins, setting-sun sign, frontal bossing, cracked-pot sound (Macewen sign). Cause: imbalance of CSF production and absorption." },
+  { id: 41, s: "Central Nervous System Disorders", q: "An infant returns from surgery after shunt placement for hydrocephalus. In which position should the nurse place the infant?", o: ["On the operated side", "On the unoperated side", "Supine on the shunt valve", "Prone with the head down"], a: 1, r: "On the unoperated side (to avoid pressure on the shunt valve); child remains flat to avoid too-rapid reduction of intracranial fluid. Watch for signs of infection or shunt obstruction (increased ICP)." },
+  { id: 42, s: "Central Nervous System Disorders", q: "A nurse is caring for two newborns, one with a meningocele and one with a myelomeningocele. What is the difference?", o: ["Meningocele contains nerves; myelomeningocele has meninges only", "Both contain nerves and are visible", "Meningocele has no nerves; myelomeningocele contains nerves", "Both are hidden defects covered with skin"], a: 2, r: "Meningocele = sac contains meninges and spinal fluid, NO neural elements. Myelomeningocele (meningomyelocele) = meninges, spinal fluid AND nerves. Both are spina bifida cystica (visible); occulta is not visible." },
+  { id: 43, s: "Central Nervous System Disorders", q: "A newborn has an unrepaired spina bifida sac. Which position should the nurse use?", o: ["Supine with the head turned to one side", "Side-lying", "Semi-prone with a pillow", "Prone"], a: 3, r: "Prone position (head turned to one side for feeding) to minimize tension on the sac and the risk of trauma. Use a pressure-reducing mattress for the knees and ankles." },
+  { id: 44, s: "Central Nervous System Disorders", q: "A newborn with myelomeningocele is waiting for surgery. What is the best nursing intervention for the sac?", o: ["Keep it moist with a sterile, nonadherent dressing", "Apply a dry sterile dressing and change it daily", "Cover the sac with plastic wrap and tape", "Apply antibiotic powder to the sac"], a: 0, r: "Keep it moist with a sterile, nonadherent dressing (changed every 2-4 hours), protect the covering from trauma, inspect for leaks and infection; use an incubator or radiant warmer without clothing; no diaper until healed." },
+
+  // Hematological Dysfunction (45-56)
+  { id: 45, s: "Hematological Dysfunction", q: "An infant who drinks a lot of cow's milk and eats few solids has iron deficiency anemia. What is the most likely cause?", o: ["Excess intake of iron-fortified formula", "Excessive cow's milk with delayed solid foods", "Early introduction of solid foods", "High vitamin C intake"], a: 1, r: "Inadequate iron supply: excessive cow's milk with delayed solid foods (milk baby), rapid growth, low iron stores at birth (prematurity, low birth weight), blood loss, poor absorption." },
+  { id: 46, s: "Hematological Dysfunction", q: "A 10-month-old is suspected of having iron deficiency anemia. Which manifestations should the nurse expect?", o: ["Pale with frontal bossing and hepatosplenomegaly", "Thin and cyanotic with clubbing", "Chubby and pale, prone to infection", "Jaundiced with hand-foot swelling"], a: 2, r: "Chubby and pale (porcelain-like) infant, poor muscle development, prone to infection, irritability, tachycardia, fatigue." },
+  { id: 47, s: "Hematological Dysfunction", q: "A school-age child with iron deficiency anemia is examined. Which nail change is typical?", o: ["Clubbing", "Pitting nails", "White lines (Mees lines)", "Koilonychia (spoon nails)"], a: 3, r: "Koilonychia (concave 'spoon' nails). Glossitis and angular stomatitis are also seen in iron deficiency anemia." },
+  { id: 48, s: "Hematological Dysfunction", q: "A child is newly diagnosed with iron deficiency anemia. What is the most important management?", o: ["Increase iron through diet and oral iron supplements", "Packed red cell transfusion", "Parenteral iron for all children", "Folic acid supplementation"], a: 0, r: "Increase iron intake through diet (iron-fortified formula/cereal, liver, dark leafy vegetables, legumes) and oral iron supplements (3-6 mg/kg/day elemental iron in 2-3 divided doses between meals)." },
+  { id: 49, s: "Hematological Dysfunction", q: "A nurse is teaching a mother who will give her child oral iron. Which food or drink should she give with it?", o: ["Milk", "Vitamin C (orange juice)", "Tea", "Antacids"], a: 1, r: "Vitamin C - citrus fruit or orange juice (ascorbic acid) facilitates the absorption of iron." },
+  { id: 50, s: "Hematological Dysfunction", q: "A nurse teaches a mother to give liquid iron through a straw or syringe. What is the reason?", o: ["Liquid iron can irritate the esophagus", "It improves iron absorption", "Liquid iron can stain the teeth", "It prevents vomiting"], a: 2, r: "Liquid iron stains the teeth. Stools will turn tarry green or black (expected). Continue iron for 2-3 months after blood values normalize." },
+  { id: 51, s: "Hematological Dysfunction", q: "A child is diagnosed with sickle cell anemia. How should the nurse explain what happens to the red cell?", o: ["The red cell becomes small and pale", "The red cell clumps with platelets", "The red cell is destroyed by antibodies", "It becomes sickle-shaped and blocks vessels"], a: 3, r: "Abnormal hemoglobin S changes shape under dehydration, acidosis, hypoxia or fever: the cell becomes sickle-shaped, blocks the microcirculation (vaso-occlusion) and causes ischemia. Autosomal: both parents carriers = 25% chance each pregnancy." },
+  { id: 52, s: "Hematological Dysfunction", q: "A child with sickle cell anemia is admitted. Which crisis is the best known, and what is its main symptom?", o: ["Vaso-occlusive crisis with pain", "Aplastic crisis with pallor", "Splenic sequestration with abdominal enlargement", "Hyperhemolytic crisis with jaundice"], a: 0, r: "Vaso-occlusive crisis (painful episode): pain, hand-and-foot syndrome (dactylitis), abdominal pain, priapism, stroke." },
+  { id: 53, s: "Hematological Dysfunction", q: "A child with sickle cell anemia arrives at the ER in a crisis. What is the nurse's first priority?", o: ["Apply cold compresses", "Give IV fluids and hydration", "Restrict fluids", "Give iron supplements"], a: 1, r: "IV fluids / hydration, oxygen, bed rest, analgesia. Do NOT apply cold compresses (vasoconstriction). Hydration prevents sickling." },
+  { id: 54, s: "Hematological Dysfunction", q: "A child with thalassemia who has had repeated transfusions develops iron overload. Which treatment should the nurse expect?", o: ["Iron supplements", "Vitamin C megadoses", "Chelation therapy with deferoxamine", "Erythropoietin therapy"], a: 2, r: "Chelation therapy: deferoxamine (Desferal, IV/subcutaneous, 12-14 h by pump), deferasirox and deferiprone (oral). Vitamin C is given orally only while on deferoxamine in ascorbate-depleted patients." },
+  { id: 55, s: "Hematological Dysfunction", q: "The parents of a child with thalassemia ask how it is inherited. What should the nurse explain?", o: ["Autosomal dominant; one parent affected", "X-linked recessive; mother is a carrier", "Autosomal recessive; only one parent must be a carrier", "Autosomal recessive; both parents must be carriers"], a: 3, r: "Autosomal recessive: both parents must be carriers (heterozygous / trait) to produce a child with thalassemia major (Cooley anemia)." },
+  { id: 56, s: "Hematological Dysfunction", q: "A nurse assesses a child with thalassemia major. Which findings should the nurse expect?", o: ["Severe anemia, frontal bossing, malar eminences, enlarged spleen", "Hand-foot syndrome and priapism", "Chubby, pale and spoon nails", "Petechiae and bleeding gums"], a: 0, r: "Severe anemia, bone and facial changes - enlarged head, frontal and parietal bossing, prominent malar eminences, flat nasal bridge, enlarged maxilla - hepatosplenomegaly, bronzed complexion, small stature." },
+
+  // Renal Dysfunction (57-67)
+  { id: 57, s: "Renal Dysfunction", q: "A child has acute poststreptococcal glomerulonephritis (AGN). Which infection usually precedes it?", o: ["Group B streptococcal infection", "Group A beta-hemolytic streptococcal infection", "Staphylococcus aureus infection", "Viral hepatitis"], a: 1, r: "An antecedent infection with certain strains of group A beta-hemolytic streptococci (immune-complex disease), mostly in school-age children." },
+  { id: 58, s: "Renal Dysfunction", q: "A nurse is assessing a child with glomerulonephritis. Which color of urine should the nurse expect?", o: ["Frothy pale urine", "Bright red urine with clots", "Cola-colored urine", "Clear yellow urine"], a: 2, r: "Cola-colored / smoky brown / tea-colored urine, with oliguria, periorbital edema and hypertension." },
+  { id: 59, s: "Renal Dysfunction", q: "A nurse is monitoring a child with acute glomerulonephritis. Which change in urine output should the nurse expect?", o: ["Polyuria", "Anuria", "Nocturnal enuresis", "Oliguria"], a: 3, r: "Oliguria, edema, hypertension, hematuria and proteinuria (hematuria, increased specific gravity)." },
+  { id: 60, s: "Renal Dysfunction", q: "A child with glomerulonephritis is being discharged. Which dietary instruction is most appropriate?", o: ["No added salt", "High-protein, high-sodium diet", "Fluid restriction and high-potassium foods", "Protein-restricted diet for all children"], a: 0, r: "No added salt (sodium and water restriction); restrict potassium during oliguria; regular diet otherwise. Weigh daily, record intake and output." },
+  { id: 61, s: "Renal Dysfunction", q: "A nurse is admitting a child with nephrotic syndrome. Which definition describes this condition?", o: ["Hematuria, hypertension and oliguria", "Proteinuria, low albumin, high lipids, edema", "Proteinuria and hypoalbuminemia without edema", "Dysuria, fever and flank pain"], a: 1, r: "Massive proteinuria, hypoalbuminemia, hyperlipidemia and edema; about 80% of cases are minimal change nephrotic syndrome (MCNS)." },
+  { id: 62, s: "Renal Dysfunction", q: "A child is admitted with nephrotic syndrome. Which nursing diagnosis is the priority?", o: ["Impaired urinary elimination", "Deficient fluid volume", "Risk for infection", "Hyperthermia"], a: 2, r: "Risk for infection (the child is more susceptible to infection - cellulitis, pneumonia, peritonitis, sepsis). Protect from infected visitors/roommates." },
+  { id: 63, s: "Renal Dysfunction", q: "A nurse is caring for a child with a cardiac condition and a child with a renal condition, both with edema. Which dietary measure is common to both?", o: ["Fluid restriction only", "Low-protein diet", "High-potassium foods", "No salt (sodium) added"], a: 3, r: "No salt (sodium) added because sodium holds water; restrict fluids during the edema phase (HF: fluid restriction; nephrotic: salt/fluid restricted)." },
+  { id: 64, s: "Renal Dysfunction", q: "A toddler has painless swelling of the scrotum. Which statement defines a hydrocele?", o: ["Fluid in the scrotum causing painless swelling", "Failure of the testes to descend", "Urethral opening on the underside of the penis", "Twisting of the spermatic cord with severe pain"], a: 0, r: "Peritoneal fluid in the scrotum between the layers of the tunica vaginalis: the most common cause of painless scrotal swelling; usually resolves by 12 months." },
+  { id: 65, s: "Renal Dysfunction", q: "A boy is going home after hydrocele surgery or orchiopexy. Which toys or activities should the nurse tell the parents to avoid?", o: ["Reading and coloring", "Straddle (riding) toys", "Puzzles", "Board games"], a: 1, r: "Straddle toys (riding toys) are avoided for 2-4 weeks; strenuous activities in older boys may be avoided for 1 month." },
+  { id: 66, s: "Renal Dysfunction", q: "A mother brings her 1-month-old boy with hypospadias and asks for circumcision. What should the nurse say?", o: ["Circumcise now to prevent infection", "Circumcise at 12 months", "Avoid circumcision", "Circumcise under local anesthesia in the clinic"], a: 2, r: "Avoid circumcision: neonatal circumcision should be avoided in hypospadias. The preferred time for surgical repair is 6-12 months. Avoid tub baths until the catheter is removed." },
+  { id: 67, s: "Renal Dysfunction", q: "Parents of a boy with undescended testes or hypospadias want circumcision now. Which education should the nurse give?", o: ["Circumcise now to prevent infection", "Circumcise at the next visit", "Circumcise only after puberty", "Postpone until the surgical correction"], a: 3, r: "Avoid / postpone circumcision until the surgical correction is done." },
+
+  // Musculoskeletal Dysfunction (68-83)
+  { id: 68, s: "Musculoskeletal Dysfunction", q: "A mother asks why bone healing is faster in children. What is the best explanation by the nurse?", o: ["Thickened periosteum and generous blood supply", "Thin periosteum and rich blood supply", "Thickened periosteum and poor blood supply", "Increased calcium intake and weight bearing"], a: 0, r: "Thickened periosteum and generous blood supply. The younger the child the faster: neonate 2-3 weeks, early childhood 4, later childhood 6-8, adolescence 8-12 weeks." },
+  { id: 69, s: "Musculoskeletal Dysfunction", q: "A nurse is preparing a child for immobilization of a fracture. Which three types of casts are used?", o: ["Upper extremity, lower extremity and body cast", "Upper extremity, lower extremity and spica", "Short arm, short leg and cervical", "Arm, leg and shoulder only"], a: 1, r: "Upper extremity (wrist/elbow), lower extremity (ankle/knee) and spica (hip and knee)." },
+  { id: 70, s: "Musculoskeletal Dysfunction", q: "A nurse is teaching the parents of a child going home in a cast. What should the nurse teach about cast care?", o: ["Elevate, keep dry, lift a wet cast with fingertips", "Elevate, keep dry, put powder inside the cast", "Elevate, keep dry, lift wet cast with palms", "Keep the limb dependent and cover a wet cast with plastic"], a: 2, r: "Elevate the limb, expose a wet plaster cast to air and lift it with the palms only, check fingers/toes for swelling, color, movement and sensation, keep the cast dry, never put anything inside it, pad rough edges." },
+  { id: 71, s: "Musculoskeletal Dysfunction", q: "A child in a cast cries all the time, and the parents say it has been an hour. What should the nurse do first?", o: ["Give an analgesic and reassess in 1 hour", "Check the cast for cracks and soiling", "Reassure the parents and re-check later", "Perform a neurovascular assessment"], a: 3, r: "Neurovascular assessment (pain, color, swelling, pulses, movement, sensation distal to the cast) and contact the health care provider if there is swelling or discoloration of the fingers or toes." },
+  { id: 72, s: "Musculoskeletal Dysfunction", q: "An infant has torticollis (wry neck) with the neck flexed and the head tilted to one side. Which treatment is given first?", o: ["Gentle stretching exercises", "Surgical release of the SCM muscle", "Immobilize the neck with a collar", "Apply heat and massage the SCM muscle"], a: 0, r: "Gentle stretching exercises taught to the family; surgery (release of sternocleidomastoid) at 12-18 months if exercises fail." },
+  { id: 73, s: "Musculoskeletal Dysfunction", q: "A nurse examines a school-age child whose back has an S-shaped curve. Which spinal deformity should the nurse suspect?", o: ["Kyphosis", "Scoliosis", "Lordosis", "Torticollis"], a: 1, r: "Scoliosis - lateral curvature with rotation (uneven shoulders, flank and hips; rib hump). Screened with the Adams test and scoliometer; diagnosed by radiograph with the Cobb angle." },
+  { id: 74, s: "Musculoskeletal Dysfunction", q: "A mother is worried about her toddler's curved lower back. Which statement about lordosis is correct?", o: ["Lordosis is a lateral curve of the spine", "Hyperlordosis in toddlers needs bracing", "Hyperlordosis is a normal finding in toddlers", "Lordosis is a convex curve of the thoracic spine"], a: 2, r: "Hyperlordosis is a normal observation in toddlers; in older children it is associated with obesity, hip flexion contractures or SCFE." },
+  { id: 75, s: "Musculoskeletal Dysfunction", svg: "LLC", q: "Which type of cast is shown in the picture?", o: ["Short leg cast (SLC)", "Short arm cast (SAC)", "Full spica cast", "Long leg cast (LLC)"], a: 3, r: "Long leg cast (LLC) - lower-extremity cast (Fig. 33.4, types of casts)." },
+  { id: 76, s: "Musculoskeletal Dysfunction", svg: "SLC", q: "A child returns from the orthopedic clinic with the cast shown. Which type of cast is it?", o: ["Short leg cast (SLC)", "Long leg cast (LLC)", "Bilateral LLC", "Single spica cast"], a: 0, r: "Short leg cast (SLC) - lower-extremity cast that immobilizes the ankle (Fig. 33.4)." },
+  { id: 77, s: "Musculoskeletal Dysfunction", svg: "SAC", q: "A school-age boy has the cast shown after a forearm injury. Which type of cast is it?", o: ["Long arm cast (LAC)", "Short arm cast (SAC)", "Shoulder spica cast", "Short leg cast (SLC)"], a: 1, r: "Short arm cast (SAC) - upper-extremity cast to immobilize the wrist (Fig. 33.4)." },
+  { id: 78, s: "Musculoskeletal Dysfunction", svg: "LAC", q: "A nurse is caring for the child shown. Which type of cast is applied?", o: ["Short arm cast (SAC)", "Shoulder spica cast", "Long arm cast (LAC)", "1 1/2 spica cast"], a: 2, r: "Long arm cast (LAC) - upper-extremity cast to immobilize the elbow (Fig. 33.4)." },
+  { id: 79, s: "Musculoskeletal Dysfunction", svg: "FULL_SPICA", q: "A nurse is caring for a young child in the cast shown. Which type of cast is it?", o: ["Bilateral LLC", "Single spica cast", "Long leg cast (LLC)", "Full spica cast"], a: 3, r: "Full spica cast - spica casts immobilize the hip and knee (Fig. 33.4)." },
+  { id: 80, s: "Musculoskeletal Dysfunction", svg: "SHOULDER_SPICA", q: "A nurse identifies the cast shown in the picture. Which type of cast is it?", o: ["Shoulder spica cast", "Long arm cast (LAC)", "Short arm cast (SAC)", "Full spica cast"], a: 0, r: "Shoulder spica cast (Fig. 33.4, types of casts)." },
+  { id: 81, s: "Musculoskeletal Dysfunction", svg: "BILAT_LLC", q: "A toddler is sitting up in the cast shown. Which type of cast is it?", o: ["Long leg cast (LLC)", "Bilateral LLC", "Short leg cast (SLC)", "Single spica cast"], a: 1, r: "Bilateral long leg casts (Bilateral LLC) - lower-extremity casts on both legs (Fig. 33.4)." },
+  { id: 82, s: "Musculoskeletal Dysfunction", svg: "ONEHALF_SPICA", q: "A nurse is caring for the child in the cast shown. Which type of cast is it?", o: ["Single spica cast", "Full spica cast", "1 1/2 spica cast", "Long leg cast (LLC)"], a: 2, r: "1 1/2 spica cast - spica casts immobilize the hip and knee (Fig. 33.4)." },
+  { id: 83, s: "Musculoskeletal Dysfunction", svg: "SINGLE_SPICA", q: "A child has the cast shown after a hip procedure. Which type of cast is it?", o: ["1 1/2 spica cast", "Full spica cast", "Long leg cast (LLC)", "Single spica cast"], a: 3, r: "Single spica cast - spica casts immobilize the hip and knee (Fig. 33.4)." },
+
+  // Congenital Anomalies and Selected Topic (84-95)
+  { id: 84, s: "Congenital Anomalies and Selected Topic", q: "A newborn has a cleft lip and palate. What is the main nursing problem in the immediate care of this infant?", o: ["Feeding and the parents' reaction", "Hearing loss", "Speech development", "Respiratory infection"], a: 0, r: "Feeding the infant and dealing with the parental reaction to the defect. Encourage expression of grief and fears; emphasize the positive aspects of the baby's appearance." },
+  { id: 85, s: "Congenital Anomalies and Selected Topic", q: "A mother is struggling to feed her infant with a cleft lip. How should the nurse help her?", o: ["Regular nipple and rigid spoon", "Adapted bottle and skin-to-skin contact", "Cup only for all feeds", "Feeding in the supine position"], a: 1, r: "Use a special adapted bottle made for clefts (she can pump breast milk), skin-to-skin contact, and nonnutritive sucking at the breast after bottle feeding. Feeding aids: cup, syringe, Special Needs Feeder, Pigeon bottle." },
+  { id: 86, s: "Congenital Anomalies and Selected Topic", q: "An infant is scheduled for cleft palate repair. Which preoperative teaching should the nurse give the parents?", o: ["Train the infant to use a spoon", "Teach the parents to use a regular nipple after surgery", "Train the infant to cup or syringe feeding", "Avoid cup feeding until healed"], a: 2, r: "Accustom the infant to cup-feeding / syringe-feeding several days before surgery; the same method is used postoperatively." },
+  { id: 87, s: "Congenital Anomalies and Selected Topic", q: "A family is worried about surgery for their baby's cleft lip. What is the appropriate response by the nurse?", o: ["Reassure the family and avoid discussing the defect", "Tell the family to wait until the child is older", "Advise the family not to look at the defect", "Listen, then explain appearance will improve"], a: 3, r: "Encourage the parents to express grief and fears and emphasize the positive aspects of the infant." },
+  { id: 88, s: "Congenital Anomalies and Selected Topic", q: "An infant has just returned from cleft lip repair. Which nursing action protects the suture line?", o: ["Avoid the prone position", "Position prone to drain secretions", "Let the infant suck on a pacifier", "Put a finger in the mouth to inspect the suture"], a: 0, r: "Avoid the prone position; position on the right side or upright in an infant seat; careful supervision so objects or fingers do not enter the mouth; use syringe or special feeding until healed." },
+  { id: 89, s: "Congenital Anomalies and Selected Topic", q: "An infant is recovering from cleft palate repair. Which item should the nurse avoid?", o: ["Syringe feeding", "Spoons, straws and other rigid utensils", "Cup feeding", "Soft diet"], a: 1, r: "Rigid utensils - spoons, straws, hard-tipped sippy cups, forks - use an open cup for liquids. Clear liquids for 24 h, liquid diet for 2 weeks, soft diet for 6 weeks." },
+  { id: 90, s: "Congenital Anomalies and Selected Topic", q: "A toddler has just had cleft palate repair. Which complication should the nurse watch for?", o: ["Bleeding from the palate", "Dehydration from poor feeding", "Airway compromise (stridor, difficulty breathing)", "Pneumonia"], a: 2, r: "Airway compromise (stridor, croup, difficulty breathing/swallowing); a tongue stitch may be used." },
+  { id: 91, s: "Congenital Anomalies and Selected Topic", q: "A nurse is teaching parents about cleft palate. Which long-term problems are associated with it?", o: ["Speech problems and scoliosis", "Otitis media and renal failure", "Dental problems and hypertension", "Speech problems, otitis media and dental problems"], a: 3, r: "Speech problems, otitis media and middle ear effusion, possible hearing loss, upper respiratory infections, dental/orthodontic problems; feeding and growth failure." },
+  { id: 92, s: "Congenital Anomalies and Selected Topic", q: "The parents of a newborn with clubfoot ask what caused it. What should the nurse answer?", o: ["The cause is unclear (genetic or familial tendency)", "Maternal infection during pregnancy", "Vitamin D deficiency", "Birth trauma"], a: 0, r: "The precise etiology is unclear (multiple mechanisms) with a strong genetic or familial tendency." },
+  { id: 93, s: "Congenital Anomalies and Selected Topic", q: "An infant with clubfoot has a cast applied. What is the nursing management?", o: ["Remove the cast daily to check the skin", "Observe skin and circulation; regular cast changes", "Allow weight bearing on the cast", "Apply lotion under the cast"], a: 1, r: "Same as for any child in a cast: observe skin and circulation (rapid growth), parents need to understand the diagnosis and treatment, stress regular cast changes and follow-up. Treatment: correction, maintenance, follow-up to prevent recurrence." },
+  { id: 94, s: "Congenital Anomalies and Selected Topic", q: "A child is diagnosed with cerebral palsy. Which problem is the main manifestation?", o: ["Disturbances of sensation and communication", "Progressive muscle wasting", "Altered muscle tone (spasticity) and poor coordination", "Seizures only"], a: 2, r: "A disorder of posture and movement from static brain injury: alterations in muscle tone (muscle stiffness / spasticity), abnormal motor performance, abnormal posture, reflex abnormalities, poor coordination." },
+  { id: 95, s: "Congenital Anomalies and Selected Topic", q: "A child with cerebral palsy needs help using adaptive utensils for eating and writing. Which referral is most appropriate?", o: ["Physical therapy", "Speech-language therapy", "Special education", "Occupational therapy"], a: 3, r: "Occupational therapy (also physical therapy, speech-language therapy, special education, orthotic devices). Nursing: assessment, reinforce therapeutic plan, health maintenance, support the family." },
+
+  // Diabetes Mellitus in Children (96-105)
+  { id: 96, s: "Diabetes Mellitus in Children", q: "A nurse is assessing a child with DKA. Which type of breathing is characteristic?", o: ["Kussmaul respirations", "Cheyne-Stokes respirations", "Biot's respirations", "Stridor"], a: 0, r: "Kussmaul respirations - deep, rapid hyperventilation to blow off CO2 (metabolic acidosis)." },
+  { id: 97, s: "Diabetes Mellitus in Children", q: "A mother says she smells acetone on the breath of her child with type 1 diabetes. What does this indicate?", o: ["Hyperglycemia without ketosis", "Ketones (acetone) from fat breakdown", "Hypoglycemia", "Respiratory infection"], a: 1, r: "Ketones - fat is broken down for energy and excess ketones are eliminated in the urine and lungs (acetone breath): sign of ketosis/DKA." },
+  { id: 98, s: "Diabetes Mellitus in Children", q: "A nurse tests the urine of a child with diabetic ketoacidosis. Which substance will be found?", o: ["Glucose only", "Protein only", "Ketones (acetone)", "Bilirubin"], a: 2, r: "Ketones (acetone) and glucose (ketonuria and glycosuria)." },
+  { id: 99, s: "Diabetes Mellitus in Children", q: "A child is admitted to the ICU/ER with DKA. What is the nurse's priority intervention?", o: ["Start oral rehydration", "Give a subcutaneous insulin bolus", "Give dextrose 10% IV", "Obtain venous access"], a: 3, r: "Obtain venous access to give fluids, electrolytes and insulin; also cardiac monitor, weight, bedside glucose and ketones." },
+  { id: 100, s: "Diabetes Mellitus in Children", q: "A child with DKA is receiving IV fluids. Which IV solution is used first?", o: ["0.9% normal saline", "Dextrose 5% in 0.45% saline", "Lactated Ringer's", "Dextrose 10%"], a: 0, r: "0.9% normal saline. Deficit replaced evenly over 36-48 hours to reduce the risk of cerebral edema; potassium replaced." },
+  { id: 101, s: "Diabetes Mellitus in Children", q: "A nurse is teaching a child newly diagnosed with diabetes about insulin. Which statement matches each insulin with its action?", o: ["Novolin R long, Novolin N rapid, Lantus short", "Novolin R short, Novolin N intermediate, Lantus long", "Novolin R rapid, Novolin N long, Lantus intermediate", "Novolin R intermediate, Novolin N short, Lantus long"], a: 1, r: "Rapid-acting (NovoLog): onset 15 min, peak 30-90 min. Short-acting / regular (Novolin R): onset 30 min, peak 2-4 h. Intermediate (Novolin N): onset 2-6 h, peak 4-14 h. Long-acting (Lantus): 6-14 h, no peak." },
+  { id: 102, s: "Diabetes Mellitus in Children", q: "A child with type 1 diabetes suddenly becomes tearful and irritable. Which signs occur in hypoglycemia?", o: ["Deep rapid breathing with fruity breath", "Polyuria and polydipsia", "Behavior change such as tearfulness or euphoria", "Dry skin and flushing"], a: 2, r: "Caused by increased adrenergic activity and impaired brain function; parents recognize a change in behavior - tearfulness or euphoria. Episodes occur most commonly before meals or when the insulin effect is peaking." },
+  { id: 103, s: "Diabetes Mellitus in Children", q: "A child with diabetes shows signs of hypoglycemia at school or home. What should the nurse do?", o: ["Give 10-15 g of complex carbohydrate such as bread", "Give a protein snack only", "Give insulin and recheck", "Give 10-15 g of simple carbohydrate"], a: 3, r: "Give 10-15 g of simple carbohydrate (1 tablespoon of table sugar, juice or milk); then a complex carbohydrate and a protein (bread, peanut butter or milk)." },
+  { id: 104, s: "Diabetes Mellitus in Children", q: "A child with diabetes has physical education today. What should the nurse tell the teacher?", o: ["Exercise is encouraged; insulin is given as directed before eating", "Restrict exercise and give less insulin", "Give extra insulin before exercise", "Exercise only after a large meal"], a: 0, r: "Exercise is encouraged, not restricted; insulin is administered as directed before eating; the child carries glucose tabs, sugar cubes or candy." },
+  { id: 105, s: "Diabetes Mellitus in Children", q: "A teenager with diabetes asks about long-term risks. Which complications should the nurse mention?", o: ["Nephropathy, retinopathy and DKA", "Nephropathy, retinopathy and neuropathy", "Retinopathy, neuropathy and hypoglycemia", "Cardiovascular disease and hypoglycemia"], a: 1, r: "Micro: nephropathy, retinopathy, neuropathy. Macro: cardiovascular disease - hypertension, stroke, myocardial infarction." },
+
+  // The Child with Cancer (106-118)
+  { id: 106, s: "The Child with Cancer", q: "A mother whose child was just diagnosed with cancer asks, 'Did I do something to cause it?' What is the appropriate response?", o: ["Cancer is caused by lifestyle and diet", "Cancer is always inherited from a parent", "Cancer results from genetic changes and is not necessarily hereditary", "Cancer is caused by infections during pregnancy"], a: 2, r: "Cancer results from genetic alteration (unregulated proliferation of cells) - multiple genetic events - it is not necessarily hereditary and lifestyle has little effect in children (etiology slide)." },
+  { id: 107, s: "The Child with Cancer", q: "A child on chemotherapy has alopecia, and the mother is afraid of bullying; she will not send him to school. What should the nurse advise?", o: ["Keep him home until his hair regrows", "Shave the head and send him to school", "Ask the teacher to explain to classmates", "Wear a hat or wig"], a: 3, r: "Wear a hat or wig (families may choose wigs or hats); hair regrows in 3-6 months, sometimes with different texture or color." },
+  { id: 108, s: "The Child with Cancer", q: "A child with leukemia starts chemotherapy and tumor cells break down rapidly. Which oncologic emergency should the nurse suspect?", o: ["Tumor lysis syndrome", "Spinal cord compression", "Superior vena cava syndrome", "DIC"], a: 0, r: "Tumor lysis syndrome: hyperuricemia, hypocalcemia, hyperphosphatemia, hyperkalemia." },
+  { id: 109, s: "The Child with Cancer", q: "A nurse reads in the chart that a child with leukemia has hyperleukocytosis. What does this mean?", o: ["Very low white blood cell count", "Extremely high white blood cell count", "Low platelet count", "Low neutrophil count"], a: 1, r: "Extremely high white blood cell count in the blood." },
+  { id: 110, s: "The Child with Cancer", q: "A child with a chest tumor has facial and neck cyanosis, upper extremity edema and cough. Which complication should the nurse suspect?", o: ["Spinal cord compression", "Tumor lysis syndrome", "Superior vena cava syndrome", "Hyperleukocytosis"], a: 2, r: "Superior vena cava syndrome (airway compression - respiratory failure without immediate treatment)." },
+  { id: 111, s: "The Child with Cancer", q: "A child with a tumor develops sudden back pain. Which finding indicates spinal cord compression?", o: ["Facial cyanosis and upper extremity edema", "Hematuria and dysuria", "Hyperkalemia and hypocalcemia", "Limb weakness, sensory change, bladder loss"], a: 3, r: "Extremity weakness, sensory changes and loss of bladder control; MRI is the standard test." },
+  { id: 112, s: "The Child with Cancer", q: "A child with cancer bleeds from several sites, and the nurse suspects DIC. What is DIC?", o: ["Widespread clotting that leads to bleeding", "Widespread bleeding that leads to clotting", "Excess platelet production in the marrow", "Severe anemia from iron loss"], a: 0, r: "Disseminated intravascular coagulation: excess microthrombi throughout the vascular system impair clotting and cause life-threatening bleeding; due to severe infection/sepsis." },
+  { id: 113, s: "The Child with Cancer", q: "A child receiving chemotherapy has a low neutrophil count. What should the nurse teach the family to prevent infection?", o: ["Take temperatures rectally", "Hand washing by all family members", "Visit crowded places", "Give live vaccines"], a: 1, r: "Hand washing by all family members; infection is the most serious risk when the absolute neutrophil count is below 500/mm3." },
+  { id: 114, s: "The Child with Cancer", q: "A child is scheduled for chemotherapy and has severe nausea and vomiting. When should the nurse give the antiemetics?", o: ["1 to 2 hours after chemotherapy", "Only when vomiting starts", "30 minutes to 1 hour before chemotherapy", "Once daily at bedtime"], a: 2, r: "30 minutes to 1 hour before chemotherapy and then regularly for at least 24 hours afterwards." },
+  { id: 115, s: "The Child with Cancer", q: "A child receiving chemotherapy has a poor appetite. Which nutritional approach is best?", o: ["A strict bland, low-calorie diet", "Fasting during treatment", "Large meals three times a day", "A varied, individualized diet"], a: 3, r: "Varied, individualized diet with ongoing dietary support (poor appetite, mucositis and taste changes reduce intake)." },
+  { id: 116, s: "The Child with Cancer", q: "A child on chemotherapy has stomatitis (mucosal ulceration). Which nursing action is appropriate?", o: ["Avoid lemon glycerin swabs and hydrogen peroxide", "Use lemon glycerin swabs", "Use hydrogen peroxide rinses", "Brush with a hard brush"], a: 0, r: "Avoid lemon glycerin swabs and hydrogen peroxide (they irritate the mucosa); stomatitis produces painful ulcers that make eating difficult." },
+  { id: 117, s: "The Child with Cancer", q: "A child receiving chemotherapy has hemorrhagic cystitis. What happens, and how is it prevented?", o: ["Bacterial kidney infection; antibiotics prevent it", "Sterile bladder inflammation; hydration prevents it", "Bladder stones; high calcium prevents it", "Bladder inflammation; fluid restriction prevents it"], a: 1, r: "Sterile inflammation of the bladder from chemo/radiation; prevented by aggressive hydration, frequent voiding and protective agents before and after treatment." },
+  { id: 118, s: "The Child with Cancer", q: "A child on steroids is gaining weight and feels bad about his appearance. What should the nurse advise?", o: ["Stop the steroid", "Restrict calories to prevent weight gain", "Loose clothes; reassure changes are temporary", "Wear tight clothes"], a: 2, r: "Reassure that Cushingoid changes are temporary; advise the parents to dress the child in loose-fitting clothes." },
+
+  // Selected Topic: Children in Saudi Arabia (119-127)
+  { id: 119, s: "Selected Topic: Children in Saudi Arabia", q: "A nurse takes blood drops from the heel of a newborn before leaving the hospital. Which screening program is this?", o: ["Child Health Passport", "Vaccination Reminder Service", "Universal Newborn Hearing Screening", "The National Newborn Screening Program"], a: 3, r: "The National Newborn Screening Program (heel prick on blotting paper; started in Saudi Arabia in 1426 AH / 2005) - early detection of genetic metabolic, endocrine and blood diseases." },
+  { id: 120, s: "Selected Topic: Children in Saudi Arabia", q: "A nurse is preparing the newborn screening. When should the nurse collect the sample?", o: ["Within 24 to 72 hours after birth", "After 3 days", "At 2 weeks", "At the 6-month visit"], a: 0, r: "Within 24 to 72 hours after birth; it may be taken up to 28 days if not possible in the first 72 hours." },
+  { id: 121, s: "Selected Topic: Children in Saudi Arabia", q: "A mother asks what happens if her baby's screening result is positive. What should the nurse answer?", o: ["The family is told to repeat the test after 6 months", "The family is called and returns to the clinic", "The result is recorded without notification", "The family is referred to a private lab"], a: 1, r: "The hospital is notified, the coordinator phones the family and they must return to the clinic (MOH clinic) where the doctor informs them." },
+  { id: 122, s: "Selected Topic: Children in Saudi Arabia", q: "A nurse is screening a child before vaccination. Which condition is a contraindication?", o: ["Mild runny nose", "Previous mild redness at the site", "Allergy to a vaccine component such as eggs", "Low birth weight"], a: 2, r: "Allergy to a vaccine component e.g., eggs, severe allergic reaction to a previous dose, neurological disorders (epilepsy, convulsions); children with HIV should not be given immunizations." },
+  { id: 123, s: "Selected Topic: Children in Saudi Arabia", q: "A mother brings her infant for vaccination. What should the nurse ask the mother before giving the vaccine?", o: ["Egg allergy only", "Infection symptoms only", "Previous hospital admissions and diet", "Allergy (egg), infection and past reactions"], a: 3, r: "Symptoms of infection, myalgias, the injection site, allergy (above all egg allergy) and previous reaction; be ready for anaphylaxis." },
+  { id: 124, s: "Selected Topic: Children in Saudi Arabia", q: "A mother asks about the most common side effect after vaccination. What should the nurse tell her?", o: ["Pain and redness at the injection site; mild fever", "Seizures and high fever", "Permanent paralysis", "Cyanosis and apnea"], a: 0, r: "Pain and redness at the injection site, mild swelling, mild fever, rash, headache or body aches within a day or two (1-2 weeks for MMR and chickenpox). Serious allergic reactions are very rare." },
+  { id: 125, s: "Selected Topic: Children in Saudi Arabia", q: "A nurse is preparing to give a vaccine. Which should the nurse consider most?", o: ["The child's age and weight only", "Side effects and contraindications such as allergy", "The vaccine storage temperature", "Side effects only"], a: 1, r: "Side effects and contraindications (allergy), and the nursing considerations: infection symptoms, myalgia, injection site, anaphylaxis." },
+  { id: 126, s: "Selected Topic: Children in Saudi Arabia", q: "Parents are hesitant about vaccines for their child. What should the nurse do?", o: ["Tell them vaccines are mandatory", "Give them a leaflet and end the discussion", "Give accurate information; acknowledge concerns", "Ask them to sign a refusal form and leave"], a: 2, r: "Provide accurate, user-friendly information (necessity, disease prevented, side effects), acknowledge concerns in an empathetic, non-judgmental way; delay exposes the child to preventable infection." },
+  { id: 127, s: "Selected Topic: Children in Saudi Arabia", q: "Parents of an infant due for multiple vaccines refuse to have them given together. What should the nurse offer?", o: ["Insist on all injections at once", "Postpone all vaccines for 6 months", "Skip the vaccines the parents refuse", "Be flexible; spread out the injections"], a: 3, r: "Be flexible: give parents options (spread out the injections) - especially for infants who must receive multiple injections." }
+];
+
+/* ===== SAFE HELPERS ===== */
+function $(id) { return document.getElementById(id); }
+function safeGet(k, fallback) {
+  try { const v = localStorage.getItem(k); return v !== null ? v : fallback; } catch (e) { return fallback; }
+}
+function safeSet(k, v) {
+  try { localStorage.setItem(k, v); } catch (e) {}
+}
+function shuffleArray(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* ===== APP STATE ===== */
+const state = {
+  sectionFilter: "ALL",
+  deck: [],
+  idx: 0,
+  shuffleQ: true,
+  shuffleA: true,
+  answerMode: "submit",
+  fxOn: true,
+  paused: false,
+  resting: false,
+  selectedOpt: null,
+  answers: {},      // qid -> { chosenOrig, correct }
+  optOrders: {},    // qid -> [0,1,2,3] shuffled
+  eliminated: {},   // qid -> Set of origIdx
+  flags: {},        // qid -> boolean
+  notes: {},        // qid -> string
+  streak: 0,
+  elapsedSec: 0,
+  restSecLeft: 0,
+  lastReminderQ: 0,
+  lastReminderSec: 0
+};
+
+let timerInterval = null;
+let restInterval = null;
+let rankTimer = null;
+let introTimer = null;
+
+/* ===== AUDIO CHIME ===== */
+function playChime() {
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    const ctx = new Ctx();
+    [523.25, 659.25, 783.99].forEach((f, i) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = "sine";
+      o.frequency.value = f;
+      g.gain.setValueAtTime(0.08, ctx.currentTime + i * 0.14);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.14 + 0.5);
+      o.connect(g);
+      g.connect(ctx.destination);
+      o.start(ctx.currentTime + i * 0.14);
+      o.stop(ctx.currentTime + i * 0.14 + 0.55);
+    });
+  } catch (e) {}
+}
+
+/* ===== CANVAS CELEBRATION FX ===== */
+const fxParticles = [];
+let fxAnimId = null;
+function resizeCanvas() {
+  const c = $("fx-canvas");
+  if (!c) return;
+  c.width = window.innerWidth;
+  c.height = window.innerHeight;
+}
+function triggerFX() {
+  if (!state.fxOn) return;
+  const c = $("fx-canvas");
+  if (!c) return;
+  const mode = Math.floor(Math.random() * 3); // 0: Solar, 1: Fire, 2: Lightning
+  const palettes = [
+    ["#facc15", "#f59e0b", "#fef08a", "#38bdf8"],
+    ["#ef4444", "#f97316", "#facc15", "#ffffff"],
+    ["#38bdf8", "#818cf8", "#e0f2fe", "#c084fc"]
+  ];
+  const colors = palettes[mode];
+  const cx = c.width * (0.25 + Math.random() * 0.5);
+  const cy = c.height * (0.25 + Math.random() * 0.4);
+  for (let i = 0; i < 65; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 2.5 + Math.random() * 7.5;
+    fxParticles.push({
+      x: cx, y: cy,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - (mode === 1 ? 2.5 : 0),
+      life: 1,
+      decay: 0.015 + Math.random() * 0.02,
+      size: 3 + Math.random() * 6,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    });
+  }
+  if (!fxAnimId) loopFX();
+}
+function loopFX() {
+  const c = $("fx-canvas");
+  if (!c) return;
+  const ctx = c.getContext("2d");
+  ctx.clearRect(0, 0, c.width, c.height);
+  for (let i = fxParticles.length - 1; i >= 0; i--) {
+    const p = fxParticles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.14;
+    p.life -= p.decay;
+    if (p.life <= 0) { fxParticles.splice(i, 1); continue; }
+    ctx.globalAlpha = p.life;
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  if (fxParticles.length > 0) {
+    fxAnimId = requestAnimationFrame(loopFX);
+  } else {
+    fxAnimId = null;
+  }
+}
+
+/* ===== UI & THEME ===== */
+function setUI(ui) {
+  document.documentElement.setAttribute("data-ui", ui);
+  safeSet("pn_ui", ui);
+  ["royal", "pastel", "neon"].forEach(k => {
+    const b = $("ui-" + k);
+    if (b) b.classList.toggle("active", k === ui);
+  });
+}
+function setTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  safeSet("pn_theme", theme);
+  if ($("theme-select")) $("theme-select").value = theme;
+  updateWaveSVG();
+}
+function updateWaveSVG() {
+  const wf = $("wave-front");
+  const wb = $("wave-back");
+  if (!wf || !wb) return;
+  const f = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 16' preserveAspectRatio='none'><path d='M0,8 Q15,0 30,8 T60,8 T90,8 T120,8 L120,16 L0,16 Z' fill='rgba(255,255,255,0.42)'/></svg>";
+  const b = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 16' preserveAspectRatio='none'><path d='M0,8 Q15,16 30,8 T60,8 T90,8 T120,8 L120,16 L0,16 Z' fill='rgba(255,255,255,0.28)'/></svg>";
+  wf.style.backgroundImage = `url("${f}")`;
+  wb.style.backgroundImage = `url("${b}")`;
+}
+
+/* ===== DECK & OPTIONS ===== */
+function populateSections() {
+  const sel = $("section-filter");
+  if (!sel) return;
+  const seen = [];
+  MCQS.forEach(q => { if (!seen.includes(q.s)) seen.push(q.s); });
+  sel.innerHTML = `<option value="ALL">All Sections (${MCQS.length} Questions)</option>`;
+  seen.forEach(s => {
+    const cnt = MCQS.filter(q => q.s === s).length;
+    const opt = document.createElement("option");
+    opt.value = s;
+    opt.textContent = `${s} (${cnt})`;
+    sel.appendChild(opt);
+  });
+}
+
+function buildDeck() {
+  let list = state.sectionFilter === "ALL"
+    ? MCQS.slice()
+    : MCQS.filter(q => q.s === state.sectionFilter);
+  if (state.shuffleQ) list = shuffleArray(list);
+  state.deck = list;
+  state.idx = 0;
+  state.selectedOpt = null;
+  renderQuestion();
+  updateStats();
+}
+
+function getOptOrder(q) {
+  if (!state.shuffleA) return [0, 1, 2, 3];
+  if (!state.optOrders[q.id]) {
+    state.optOrders[q.id] = shuffleArray([0, 1, 2, 3]);
+  }
+  return state.optOrders[q.id];
+}
+
+/* ===== RENDER QUESTION ===== */
+function renderQuestion() {
+  const q = state.deck[state.idx];
+  if (!q) return;
+
+  state.selectedOpt = null;
+  $("q-section-badge").textContent = q.s;
+  $("q-num-badge").textContent = `Q${q.id} • ${state.idx + 1}/${state.deck.length}`;
+  $("q-text").textContent = q.q;
+
+  const svgWrap = $("q-svg-wrap");
+  if (q.svg && CAST_SVGS[q.svg]) {
+    svgWrap.innerHTML = CAST_SVGS[q.svg];
+    svgWrap.style.display = "flex";
+  } else {
+    svgWrap.innerHTML = "";
+    svgWrap.style.display = "none";
+  }
+
+  const flagBtn = $("btn-flag");
+  const isFlagged = !!state.flags[q.id];
+  flagBtn.classList.toggle("flagged", isFlagged);
+  if ($("btn-flag-label")) $("btn-flag-label").textContent = isFlagged ? "Flagged" : "Flag";
+
+  const notesEl = $("q-notes");
+  notesEl.value = state.notes[q.id] || "";
+
+  const ansRec = state.answers[q.id];
+  const elimSet = state.eliminated[q.id] || new Set();
+  const resetElimBtn = $("btn-reset-elim");
+  resetElimBtn.style.display = elimSet.size > 0 ? "inline-flex" : "none";
+
+  const optsList = $("opts-list");
+  optsList.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+  const order = getOptOrder(q);
+
+  order.forEach((origIdx, dispIdx) => {
+    const row = document.createElement("div");
+    row.className = "opt-row";
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "opt-btn";
+    if (elimSet.has(origIdx)) btn.classList.add("eliminated");
+
+    if (ansRec) {
+      btn.disabled = true;
+      if (origIdx === q.a) btn.classList.add("correct");
+      else if (origIdx === ansRec.chosenOrig && !ansRec.correct) btn.classList.add("wrong");
+    } else if (state.selectedOpt === origIdx) {
+      btn.classList.add("selected");
+    }
+
+    const lSpan = document.createElement("span");
+    lSpan.className = "opt-letter";
+    lSpan.textContent = letters[dispIdx];
+
+    const tSpan = document.createElement("span");
+    tSpan.textContent = q.o[origIdx];
+
+    btn.appendChild(lSpan);
+    btn.appendChild(tSpan);
+
+    btn.addEventListener("click", () => {
+      if (ansRec || state.paused || state.resting) return;
+      if (elimSet.has(origIdx)) return;
+      if (state.answerMode === "instant") {
+        gradeQuestion(q, origIdx);
+      } else {
+        state.selectedOpt = origIdx;
+        renderQuestion();
+      }
+    });
+
+    btn.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+      if (ansRec) return;
+      toggleEliminate(q.id, origIdx);
+    });
+
+    const elimBtn = document.createElement("button");
+    elimBtn.type = "button";
+    elimBtn.className = "elim-btn" + (elimSet.has(origIdx) ? " is-elim" : "");
+    elimBtn.title = elimSet.has(origIdx) ? "Restore option" : "Eliminate option";
+    elimBtn.setAttribute("aria-label", elimBtn.title);
+    elimBtn.innerHTML = elimSet.has(origIdx)
+      ? `<svg class="svg-ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>`
+      : `<svg class="svg-ico" viewBox="0 0 24 24"><path d="M16 4H9a3 3 0 0 0-2.83 4"/><path d="M14 12a4 4 0 0 1 0 8H6"/><line x1="4" y1="12" x2="20" y2="12"/></svg>`;
+    elimBtn.disabled = !!ansRec;
+    elimBtn.addEventListener("click", () => toggleEliminate(q.id, origIdx));
+
+    row.appendChild(btn);
+    row.appendChild(elimBtn);
+    optsList.appendChild(row);
+  });
+
+  const submitBtn = $("btn-submit-answer");
+  if (submitBtn) {
+    if (!ansRec && state.answerMode === "submit") {
+      submitBtn.style.display = "inline-flex";
+      submitBtn.disabled = state.selectedOpt === null;
+    } else {
+      submitBtn.style.display = "none";
+    }
+  }
+
+  const ratBox = $("rationale-box");
+  if (ansRec) {
+    ratBox.style.display = "block";
+    $("rationale-title").textContent = ansRec.correct
+      ? "✅ Correct! Clinical Rationale:"
+      : `❌ Incorrect — Correct Answer: ${letters[order.indexOf(q.a)]}`;
+    $("rationale-text").textContent = q.r;
+  } else {
+    ratBox.style.display = "none";
+  }
+
+  $("btn-prev").disabled = state.idx === 0;
+  $("btn-next").disabled = state.idx >= state.deck.length - 1;
+  updateStats();
+}
+
+function toggleEliminate(qid, origIdx) {
+  if (!state.eliminated[qid]) state.eliminated[qid] = new Set();
+  const s = state.eliminated[qid];
+  if (s.has(origIdx)) s.delete(origIdx);
+  else {
+    s.add(origIdx);
+    if (state.selectedOpt === origIdx) state.selectedOpt = null;
+  }
+  renderQuestion();
+}
+
+function gradeQuestion(q, chosenOrig) {
+  const correct = chosenOrig === q.a;
+  state.answers[q.id] = { chosenOrig, correct };
+  if (correct) {
+    state.streak += 1;
+    triggerFX();
+  } else {
+    state.streak = 0;
+  }
+  renderQuestion();
+  showRankGlance(correct);
+  checkAutoRestReminder();
+}
+
+/* ===== RANK & 4s GLANCE OVERLAY ===== */
+function getRankInfo() {
+  const vals = Object.values(state.answers);
+  const total = vals.length;
+  const correct = vals.filter(v => v.correct).length;
+  const pct = total ? Math.round((correct / total) * 100) : 0;
+  const lvl = Math.max(1, Math.floor(correct / 10) + 1);
+  let title = "Rising Nurse", emoji = "🌱";
+  if (pct >= 90 && total >= 5) { title = "Pediatric Legend"; emoji = "👑"; }
+  else if (pct >= 75 && total >= 5) { title = "Clinical Star"; emoji = "⭐"; }
+  else if (pct >= 55 && total >= 3) { title = "Skilled Scholar"; emoji = "🩺"; }
+  return { title, emoji, lvl, pct, correct, wrong: total - correct, total };
+}
+
+function showRankGlance(correct) {
+  const rk = getRankInfo();
+  $("rg-emoji").textContent = correct ? rk.emoji : "💪";
+  $("rg-title").textContent = correct ? `Awesome! ${rk.title}` : "Keep Learning!";
+  $("rg-msg").textContent = correct
+    ? `Level ${rk.lvl} • Streak ${state.streak} 🔥 • Accuracy ${rk.pct}%`
+    : `Review the rationale carefully! Accuracy ${rk.pct}%`;
+  const el = $("rank-glance");
+  el.classList.add("show");
+  if (rankTimer) clearTimeout(rankTimer);
+  rankTimer = setTimeout(hideRankGlance, 4000);
+}
+function hideRankGlance() {
+  const el = $("rank-glance");
+  if (el) el.classList.remove("show");
+  if (rankTimer) { clearTimeout(rankTimer); rankTimer = null; }
+}
+
+/* ===== STATS & WAVY WATER PROGRESS ===== */
+function updateStats() {
+  const rk = getRankInfo();
+  const total = state.deck.length || 1;
+  const progPct = Math.round((rk.total / MCQS.length) * 100);
+  $("stat-progress").textContent = `${state.idx + 1}/${total}`;
+  $("stat-correct").textContent = `✓ ${rk.correct}`;
+  $("stat-wrong").textContent = `✗ ${rk.wrong}`;
+  $("hero-rank").textContent = `${rk.emoji} ${rk.title} • Level ${rk.lvl}`;
+  $("hero-streak").textContent = `Streak: ${state.streak} 🔥 • Accuracy: ${rk.pct}%`;
+  $("hero-progress-fill").style.width = `${Math.max(progPct, 2)}%`;
+  $("water-pct-label").textContent = `Answered ${rk.total} / ${MCQS.length} (${progPct}%)`;
+  const wt = $("water-track");
+  if (wt) wt.setAttribute("aria-valuenow", String(rk.total));
+}
+
+function formatTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+/* ===== PAUSE & REST SESSION ===== */
+function togglePause() {
+  if (state.resting) return;
+  state.paused = !state.paused;
+  $("pause-overlay").classList.toggle("show", state.paused);
+  $("btn-pause").classList.toggle("active", state.paused);
+}
+
+function openRestConfig() {
+  $("rest-duration-select").value = safeGet("pn_rest_dur", "5");
+  $("rest-mode-select").value = safeGet("pn_rest_mode", "off");
+  $("rest-config-modal").classList.add("show");
+}
+
+function saveRestSettings() {
+  safeSet("pn_rest_dur", $("rest-duration-select").value);
+  safeSet("pn_rest_mode", $("rest-mode-select").value);
+  $("rest-config-modal").classList.remove("show");
+  $("btn-rest-reminder").classList.toggle("active", $("rest-mode-select").value !== "off");
+}
+
+function startRestNow() {
+  const mins = parseInt($("rest-duration-select").value || "5", 10);
+  safeSet("pn_rest_dur", String(mins));
+  safeSet("pn_rest_mode", $("rest-mode-select").value);
+  $("rest-config-modal").classList.remove("show");
+  state.resting = true;
+  state.paused = true;
+  state.restSecLeft = mins * 60;
+  $("rest-countdown").textContent = formatTime(state.restSecLeft);
+  $("rest-active-overlay").classList.add("show");
+  playChime();
+  if (restInterval) clearInterval(restInterval);
+  restInterval = setInterval(() => {
+    state.restSecLeft -= 1;
+    $("rest-countdown").textContent = formatTime(Math.max(0, state.restSecLeft));
+    if (state.restSecLeft <= 0) {
+      playChime();
+      endRestSession();
+    }
+  }, 1000);
+}
+
+function endRestSession() {
+  if (restInterval) { clearInterval(restInterval); restInterval = null; }
+  state.resting = false;
+  state.paused = false;
+  $("rest-active-overlay").classList.remove("show");
+}
+
+function checkAutoRestReminder() {
+  const mode = safeGet("pn_rest_mode", "off");
+  const totalAns = Object.keys(state.answers).length;
+  if (mode === "q15" && totalAns > 0 && totalAns - state.lastReminderQ >= 15) {
+    state.lastReminderQ = totalAns;
+    playChime();
+    openRestConfig();
+  } else if (mode === "q25" && totalAns > 0 && totalAns - state.lastReminderQ >= 25) {
+    state.lastReminderQ = totalAns;
+    playChime();
+    openRestConfig();
+  }
+}
+
+/* ===== NAVIGATOR & SUMMARY ===== */
+function openDrawer() {
+  const grid = $("nav-grid");
+  grid.innerHTML = "";
+  state.deck.forEach((q, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "nav-dot";
+    if (i === state.idx) b.classList.add("current");
+    const rec = state.answers[q.id];
+    if (rec) b.classList.add(rec.correct ? "correct" : "wrong");
+    if (state.flags[q.id]) b.classList.add("flagged");
+    b.textContent = q.id;
+    b.addEventListener("click", () => {
+      state.idx = i;
+      renderQuestion();
+      $("nav-drawer-overlay").classList.remove("show");
+    });
+    grid.appendChild(b);
+  });
+  $("nav-drawer-overlay").classList.add("show");
+}
+
+function openSummary() {
+  const tbody = $("summary-table").querySelector("tbody");
+  tbody.innerHTML = "";
+  const sections = [];
+  MCQS.forEach(q => { if (!sections.includes(q.s)) sections.push(q.s); });
+  sections.forEach(s => {
+    const qs = MCQS.filter(q => q.s === s);
+    const ans = qs.filter(q => state.answers[q.id]);
+    const cor = ans.filter(q => state.answers[q.id].correct);
+    const pct = ans.length ? Math.round((cor.length / ans.length) * 100) : 0;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${s}</td><td>${ans.length}/${qs.length}</td><td>${cor.length}</td><td><strong>${pct}%</strong></td>`;
+    tbody.appendChild(tr);
+  });
+  const rk = getRankInfo();
+  $("summary-overall").textContent = `Overall: ${rk.correct} / ${rk.total} answered (${rk.pct}%) • ${rk.emoji} ${rk.title}`;
+  $("summary-overlay").classList.add("show");
+}
+
+/* ===== INTRO & BANNER ===== */
+function dismissIntro() {
+  const el = $("intro-overlay");
+  if (!el || el.classList.contains("hide")) return;
+  el.classList.add("hide");
+  if (introTimer) { clearTimeout(introTimer); introTimer = null; }
+  setTimeout(() => { el.style.display = "none"; }, 500);
+}
+function triggerAmerBanner() {
+  const b = $("amer-ad-banner");
+  if (!b) return;
+  b.classList.add("show");
+  setTimeout(() => b.classList.remove("show"), 4400);
+}
+
+/* ===== BOOT ===== */
+window.addEventListener("DOMContentLoaded", () => {
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas);
+
+  // Intro 3s
+  const bar = $("intro-bar-fill");
+  if (bar) requestAnimationFrame(() => { bar.style.width = "100%"; });
+  introTimer = setTimeout(dismissIntro, 3000);
+  $("intro-skip-btn").addEventListener("click", dismissIntro);
+
+  // Repeating copyright banner
+  setTimeout(triggerAmerBanner, 3800);
+  setInterval(triggerAmerBanner, 26000);
+
+  // Load prefs
+  setUI(safeGet("pn_ui", "royal"));
+  setTheme(safeGet("pn_theme", "pedspro"));
+  const savedMode = safeGet("pn_answer_mode", "submit");
+  state.answerMode = savedMode === "instant" ? "instant" : "submit";
+  $("mode-instant").classList.toggle("active", state.answerMode === "instant");
+  $("mode-submit").classList.toggle("active", state.answerMode === "submit");
+  $("btn-rest-reminder").classList.toggle("active", safeGet("pn_rest_mode", "off") !== "off");
+
+  // Bind UI buttons
+  ["royal", "pastel", "neon"].forEach(k => {
+    $("ui-" + k).addEventListener("click", () => setUI(k));
+  });
+  $("theme-select").addEventListener("change", (e) => setTheme(e.target.value));
+  $("btn-shuf-q").addEventListener("click", () => {
+    state.shuffleQ = !state.shuffleQ;
+    $("btn-shuf-q").classList.toggle("active", state.shuffleQ);
+    buildDeck();
+  });
+  $("btn-shuf-a").addEventListener("click", () => {
+    state.shuffleA = !state.shuffleA;
+    $("btn-shuf-a").classList.toggle("active", state.shuffleA);
+    renderQuestion();
+  });
+  $("mode-instant").addEventListener("click", () => {
+    state.answerMode = "instant";
+    safeSet("pn_answer_mode", "instant");
+    $("mode-instant").classList.add("active");
+    $("mode-submit").classList.remove("active");
+    renderQuestion();
+  });
+  $("mode-submit").addEventListener("click", () => {
+    state.answerMode = "submit";
+    safeSet("pn_answer_mode", "submit");
+    $("mode-submit").classList.add("active");
+    $("mode-instant").classList.remove("active");
+    renderQuestion();
+  });
+  $("btn-fx").addEventListener("click", () => {
+    state.fxOn = !state.fxOn;
+    $("btn-fx").classList.toggle("active", state.fxOn);
+    if ($("btn-fx-label")) $("btn-fx-label").textContent = state.fxOn ? "FX: ON" : "FX: OFF";
+  });
+  const themeMenuBtn = $("btn-theme-menu");
+  const themePopover = $("theme-popover");
+  if (themeMenuBtn && themePopover) {
+    themeMenuBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      themePopover.classList.toggle("show");
+    });
+    document.addEventListener("click", (e) => {
+      if (!themePopover.contains(e.target) && e.target !== themeMenuBtn) {
+        themePopover.classList.remove("show");
+      }
+    });
+  }
+  const toggleNoteBtn = $("btn-toggle-note");
+  const notesWrap = $("notes-wrap");
+  if (toggleNoteBtn && notesWrap) {
+    toggleNoteBtn.addEventListener("click", () => {
+      const open = notesWrap.style.display !== "none";
+      notesWrap.style.display = open ? "none" : "flex";
+    });
+  }
+  $("btn-next").addEventListener("click", () => {
+    if (state.idx < state.deck.length - 1) {
+      state.idx += 1;
+      const b = $("btn-next");
+      b.classList.remove("pulse-motivate");
+      void b.offsetWidth;
+      b.classList.add("pulse-motivate");
+      renderQuestion();
+    }
+  });
+  $("btn-prev").addEventListener("click", () => {
+    if (state.idx > 0) {
+      state.idx -= 1;
+      const b = $("btn-prev");
+      b.classList.remove("pulse-motivate");
+      void b.offsetWidth;
+      b.classList.add("pulse-motivate");
+      renderQuestion();
+    }
+  });
+  $("btn-submit-answer").addEventListener("click", () => {
+    const q = state.deck[state.idx];
+    if (q && !state.answers[q.id] && state.selectedOpt !== null) {
+      gradeQuestion(q, state.selectedOpt);
+    }
+  });
+  $("btn-flag").addEventListener("click", () => {
+    const q = state.deck[state.idx];
+    if (!q) return;
+    state.flags[q.id] = !state.flags[q.id];
+    renderQuestion();
+  });
+  $("q-notes").addEventListener("input", (e) => {
+    const q = state.deck[state.idx];
+    if (!q) return;
+    state.notes[q.id] = e.target.value;
+  });
+  $("btn-reset-elim").addEventListener("click", () => {
+    const q = state.deck[state.idx];
+    if (!q) return;
+    delete state.eliminated[q.id];
+    renderQuestion();
+  });
+  $("btn-pause").addEventListener("click", togglePause);
+  $("btn-resume-pause").addEventListener("click", togglePause);
+  $("btn-rest-reminder").addEventListener("click", openRestConfig);
+  $("btn-save-rest").addEventListener("click", saveRestSettings);
+  $("btn-start-rest-now").addEventListener("click", startRestNow);
+  $("btn-close-rest-cfg").addEventListener("click", () => $("rest-config-modal").classList.remove("show"));
+  $("btn-end-rest").addEventListener("click", endRestSession);
+  $("btn-nav-drawer").addEventListener("click", openDrawer);
+  $("btn-close-drawer").addEventListener("click", () => $("nav-drawer-overlay").classList.remove("show"));
+  $("nav-drawer-overlay").addEventListener("click", (e) => {
+    if (e.target === $("nav-drawer-overlay")) $("nav-drawer-overlay").classList.remove("show");
+  });
+  $("btn-summary").addEventListener("click", openSummary);
+  $("btn-close-summary").addEventListener("click", () => $("summary-overlay").classList.remove("show"));
+  $("summary-overlay").addEventListener("click", (e) => {
+    if (e.target === $("summary-overlay")) $("summary-overlay").classList.remove("show");
+  });
+  $("btn-fullscreen").addEventListener("click", () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  });
+  $("rank-glance").addEventListener("click", hideRankGlance);
+  $("section-filter").addEventListener("change", (e) => {
+    state.sectionFilter = e.target.value;
+    buildDeck();
+  });
+  $("btn-restart-quiz").addEventListener("click", () => {
+    state.answers = {};
+    state.optOrders = {};
+    state.eliminated = {};
+    state.flags = {};
+    state.streak = 0;
+    state.elapsedSec = 0;
+    state.lastReminderQ = 0;
+    state.lastReminderSec = 0;
+    if ($("stat-timer-text")) $("stat-timer-text").textContent = "00:00";
+    buildDeck();
+  });
+
+  // Keyboard shortcuts
+  document.addEventListener("keydown", (e) => {
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+    if (tag === "input" || tag === "textarea" || tag === "select") return;
+    if (e.key === "Enter" && state.answerMode === "submit" && state.selectedOpt !== null && !state.paused && !state.resting) {
+      e.preventDefault();
+      const q = state.deck[state.idx];
+      if (q && !state.answers[q.id]) gradeQuestion(q, state.selectedOpt);
+      return;
+    }
+    if (e.key === "p" || e.key === "P" || e.code === "Space") {
+      e.preventDefault();
+      togglePause();
+    }
+  });
+
+  // Stopwatch + time-based rest reminder
+  timerInterval = setInterval(() => {
+    if (state.paused || state.resting) return;
+    state.elapsedSec += 1;
+    const tEl = $("stat-timer-text") || $("stat-timer");
+    if (tEl) tEl.textContent = formatTime(state.elapsedSec);
+    const mode = safeGet("pn_rest_mode", "off");
+    if (mode === "time15" && state.elapsedSec - state.lastReminderSec >= 900) {
+      state.lastReminderSec = state.elapsedSec;
+      playChime();
+      openRestConfig();
+    } else if (mode === "time25" && state.elapsedSec - state.lastReminderSec >= 1500) {
+      state.lastReminderSec = state.elapsedSec;
+      playChime();
+      openRestConfig();
+    }
+  }, 1000);
+
+  // Start
+  populateSections();
+  buildDeck();
+});
+</script>
+</body>
+</html>
